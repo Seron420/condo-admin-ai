@@ -1,0 +1,22 @@
+# Secretos y entorno local
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Datos de prueba y registros generados localmente
+data/01_por_procesar/*
+data/02_procesados/*
+data/03_revision_manual/*
+data/registros/*
+data/notificaciones_pendientes.json
+data/*.csv
+!data/01_por_procesar/.gitkeep
+!data/02_procesados/.gitkeep
+!data/03_revision_manual/.gitkeep
+!data/registros/.gitkeep

@@ -1,0 +1,52 @@
+# Catálogo de condominios, razones sociales autorizadas, cuotas y reglas de validación
+condominio_default: "Condominio Bahamas 205"
+
+condominios:
+  - nombre: "Condominio Bahamas 205"
+    slug: "condominio_bahamas_205"
+    moneda_default: "MXN"
+    cuota_mensual: 1100.0
+    tipo_unidad: "Casa"
+    razones_sociales:
+      - "CONDOMINIO BAHAMAS 205"
+      - "CONDOMINIO BAHAMAS 205 A.C."
+      - "Condominio Bahamas 205 AC"
+      - "ADMON BAHAMAS"
+    aliases:
+      - "Bahamas 205"
+      - "Bahamas"
+      - "Condominio Bahamas 205"
+    departamentos:
+      - "Casa 01"
+      - "Casa 02"
+      - "Casa 03"
+      - "Casa 04"
+      - "Casa 05"
+      - "Casa 06"
+      - "Casa 07"
+      - "Casa 08"
+      - "Casa 09"
+      - "Casa 10"
+      - "Casa 11"
+      - "Casa 12"
+
+categorias_validas:
+  - "Mantenimiento"
+  - "Servicios_CFE_Agua"
+  - "Limpieza"
+  - "Seguridad"
+  - "Cuota_Ordinaria"
+  - "Cuota_Extraordinaria"
+  - "Administrativo"
+  - "Aviso"
+  - "Otro"
+
+reglas_validacion:
+  confianza_minima: 0.75
+  validar_condominio_estricto: false
+  extensiones_permitidas:
+    - ".pdf"
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".webp"
