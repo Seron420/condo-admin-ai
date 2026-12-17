@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b2545" />
+  <meta name="theme-color" content="#203954" />
   <meta name="description" content="MG Habita — Portal privado de administración de condominios con Google Sign-In, estados de cuenta y control de morosidad." />
-  <title>MG Habita · Portal Privado de Condominios</title>
+  <title>MG Habita · Administración Condominal</title>
 
   <!-- Typography: Plus Jakarta Sans + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,10 +23,12 @@
   <!-- ================= LOGIN VIEW ================= -->
   <main id="loginView" class="login-shell">
     <div class="login-card">
-      <div class="brand-mark">MH</div>
-      <h1 class="login-title">MG Habita</h1>
+      <div style="display:inline-flex;padding:12px 16px;border-radius:20px;background:#ffffff;box-shadow:0 4px 14px rgba(32,57,84,0.1);border:1px solid rgba(32,57,84,0.08)">
+        <img src="./logo-mg-habita.png" alt="MG Habita Administración Condominal" style="height:88px;width:auto;object-fit:contain" />
+      </div>
+      <h1 class="login-title">Portal Privado</h1>
       <p class="login-sub">
-        Portal privado de administración de condominios. Inicia sesión con tu cuenta autorizada de Google para consultar saldos, cuotas y estados de cuenta.
+        Inicia sesión con tu cuenta autorizada de Google para consultar saldos, cuotas y estados de cuenta de tu condominio.
       </p>
 
       <button id="btnGoogleLogin" type="button" class="btn-google">
@@ -182,16 +184,18 @@
     <!-- TAB 4: ESTADO DE CUENTA FORMATO OFICIAL EJECUTIVO -->
     <section id="tab-estado" class="section-stack hidden">
       <div class="card">
-        <div class="stmt-banner">
+        <div class="stmt-banner" style="background:linear-gradient(135deg,#16293d 0%,#203954 100%);border-bottom:3px solid #d6735d">
           <div style="display:flex;align-items:center;gap:12px">
-            <div style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px">MH</div>
+            <div style="background:#ffffff;border-radius:10px;padding:4px 7px;display:flex;align-items:center;justify-content:center">
+              <img src="./logo-mg-habita.png" alt="MG Habita" style="height:40px;width:auto;object-fit:contain" />
+            </div>
             <div>
               <h2 id="stmtHeader" class="font-display" style="font-size:17px;font-weight:800;color:#fff">CONDOMINIO BAHAMAS 205</h2>
-              <p id="stmtSub" style="font-size:11.5px;color:rgba(255,255,255,0.8);margin:2px 0 0">ESTADO DE CUENTA DE MOVIMIENTOS</p>
+              <p id="stmtSub" style="font-size:11.5px;color:rgba(255,255,255,0.82);margin:2px 0 0">ESTADO DE CUENTA DE MOVIMIENTOS</p>
             </div>
           </div>
           <div style="text-align:right">
-            <div style="font-size:10px;letter-spacing:0.08em;color:#93c5fd;font-weight:700">PERIODO DE CORTE</div>
+            <div style="font-size:10px;letter-spacing:0.08em;color:#f3b5a7;font-weight:700">PERIODO DE CORTE</div>
             <div id="stmtPeriodBadge" class="font-display" style="font-size:15px;font-weight:800;color:#fff">2026-11</div>
           </div>
         </div>
@@ -358,7 +362,7 @@
 
       const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       const textColor = isDark ? "#cbd5e1" : "#334155";
-      const palette = ["#0f4c81", "#2563eb", "#0ea5e9", "#10b981", "#f59e0b"];
+      const palette = ["#203954", "#d6735d", "#3d6287", "#e59e8d", "#64748b"];
 
       expensesChartInstance = new Chart(ctx, {
         type: "doughnut",

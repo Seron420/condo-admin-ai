@@ -1,29 +1,31 @@
-/* MG Habita — Market-Grade PropTech / Fintech Design System */
+/* MG Habita — Identidad Oficial (#203954 Navy + #D6735D Terracotta) */
 :root {
-  --bg: #f4f6f9;
+  --bg: #f6f7f9;
   --surface: #ffffff;
-  --surface-subtle: #f8fafc;
-  --border: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.14);
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --text-faint: #94a3b8;
+  --surface-subtle: #faf6f4;
+  --border: rgba(32, 57, 84, 0.1);
+  --border-strong: rgba(32, 57, 84, 0.18);
+  --text: #1a2a3a;
+  --text-muted: #5c6c7c;
+  --text-faint: #8c9aa8;
 
-  --brand: #0f4c81;
-  --brand-hover: #0b3a63;
-  --brand-soft: rgba(15, 76, 129, 0.09);
+  --brand: #203954;
+  --brand-hover: #16283c;
+  --brand-soft: rgba(32, 57, 84, 0.1);
+  --accent: #d6735d;
+  --accent-soft: rgba(214, 115, 93, 0.14);
 
   --emerald: #059669;
   --emerald-soft: rgba(5, 150, 105, 0.12);
-  --amber: #d97706;
-  --amber-soft: rgba(217, 119, 6, 0.12);
-  --rose: #dc2626;
-  --rose-soft: rgba(220, 38, 38, 0.11);
+  --amber: #d6735d;
+  --amber-soft: rgba(214, 115, 93, 0.14);
+  --rose: #c53030;
+  --rose-soft: rgba(197, 48, 48, 0.11);
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 4px 14px -2px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-  --shadow-hero: 0 16px 36px -10px rgba(11, 37, 69, 0.38), 0 4px 12px -4px rgba(11, 37, 69, 0.22);
-  --glass-bg: rgba(255, 255, 255, 0.84);
+  --shadow-sm: 0 1px 2px rgba(32, 57, 84, 0.05), 0 1px 3px rgba(32, 57, 84, 0.04);
+  --shadow-md: 0 6px 18px -4px rgba(32, 57, 84, 0.09), 0 2px 6px -2px rgba(32, 57, 84, 0.05);
+  --shadow-hero: 0 18px 36px -10px rgba(22, 40, 60, 0.42), 0 4px 12px -4px rgba(22, 40, 60, 0.24);
+  --glass-bg: rgba(255, 255, 255, 0.88);
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 10px;
@@ -31,30 +33,32 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #090d16;
-    --surface: #121826;
-    --surface-subtle: #182032;
-    --border: rgba(248, 250, 252, 0.08);
-    --border-strong: rgba(248, 250, 252, 0.14);
+    --bg: #0c131d;
+    --surface: #141f2e;
+    --surface-subtle: #1a283b;
+    --border: rgba(248, 250, 252, 0.09);
+    --border-strong: rgba(248, 250, 252, 0.16);
     --text: #f8fafc;
-    --text-muted: #94a3b8;
-    --text-faint: #64748b;
+    --text-muted: #9eb0c4;
+    --text-faint: #6c8096;
 
-    --brand: #3b82f6;
-    --brand-hover: #2563eb;
-    --brand-soft: rgba(59, 130, 246, 0.16);
+    --brand: #d6735d;
+    --brand-hover: #c4614b;
+    --brand-soft: rgba(214, 115, 93, 0.18);
+    --accent: #d6735d;
+    --accent-soft: rgba(214, 115, 93, 0.18);
 
     --emerald: #10b981;
     --emerald-soft: rgba(16, 185, 129, 0.16);
-    --amber: #f59e0b;
-    --amber-soft: rgba(245, 158, 11, 0.16);
+    --amber: #e28773;
+    --amber-soft: rgba(214, 115, 93, 0.18);
     --rose: #f87171;
     --rose-soft: rgba(248, 113, 113, 0.16);
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
     --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
     --shadow-hero: 0 20px 40px -12px rgba(0, 0, 0, 0.65);
-    --glass-bg: rgba(18, 24, 38, 0.84);
+    --glass-bg: rgba(20, 31, 46, 0.88);
   }
 }
 
@@ -293,25 +297,26 @@ h1, h2, h3, .font-display {
   border-color: rgba(15, 76, 129, 0.16);
 }
 
-/* ---------- Hero Balance Card (Fintech Hub) ---------- */
+/* ---------- Hero Balance Card (MG Habita Navy + Terracotta) ---------- */
 .hero-card {
   position: relative;
   overflow: hidden;
   border-radius: 24px;
   padding: 24px 22px;
   color: #ffffff;
-  background: linear-gradient(135deg, #0b2545 0%, #134074 52%, #1d5fa7 100%);
+  background: linear-gradient(135deg, #16293d 0%, #203954 60%, #2b4b6d 100%);
   box-shadow: var(--shadow-hero);
+  border-bottom: 3px solid #d6735d;
 }
 .hero-card::after {
   content: "";
   position: absolute;
-  top: -60px;
-  right: -60px;
+  top: -55px;
+  right: -55px;
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 68%);
+  background: radial-gradient(circle, rgba(214, 115, 93, 0.28), transparent 68%);
   pointer-events: none;
 }
 

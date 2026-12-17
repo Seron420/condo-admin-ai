@@ -69,30 +69,39 @@ def generate_bahamas_format_pdf(
     usable_w = 263.4
     top_y = 7
 
-    # 1. Encabezado compacto (14 mm)
-    pdf.set_fill_color(11, 37, 69)
-    pdf.rect(8, top_y, usable_w, 14.5, style="F")
+    # 1. Encabezado corporativo con logo real MG HABITA (#203954 Navy + #D6735D Terracotta)
+    logo_path = Path(__file__).resolve().parent.parent.parent.parent / "firebase-portal" / "public" / "logo-mg-habita.png"
+    pdf.set_fill_color(32, 57, 84)  # #203954 Navy oficial
+    pdf.rect(8, top_y, usable_w, 15.5, style="F")
+    pdf.set_fill_color(214, 115, 93)  # #D6735D Terracotta oficial
+    pdf.rect(8, top_y + 15.5, usable_w, 0.9, style="F")
 
-    pdf.set_fill_color(29, 95, 167)
-    pdf.rect(11, top_y + 2.5, 9.5, 9.5, style="F")
-    pdf.set_xy(11, top_y + 4.8)
+    if logo_path.exists():
+        pdf.set_fill_color(255, 255, 255)
+        pdf.rect(10.5, top_y + 1.4, 10.5, 12.7, style="F")
+        pdf.image(str(logo_path), x=11.2, y=top_y + 1.8, h=11.9)
+    else:
+        pdf.set_fill_color(214, 115, 93)
+        pdf.rect(11, top_y + 2.5, 9.5, 9.5, style="F")
+        pdf.set_xy(11, top_y + 4.8)
+        pdf.set_text_color(255, 255, 255)
+        pdf.set_font("Helvetica", "B", 8.5)
+        pdf.cell(9.5, 5, "MH", align="C")
+
+    pdf.set_xy(24, top_y + 2.2)
     pdf.set_text_color(255, 255, 255)
-    pdf.set_font("Helvetica", "B", 8.5)
-    pdf.cell(9.5, 5, "MH", align="C")
-
-    pdf.set_xy(23, top_y + 2)
     pdf.set_font("Helvetica", "B", 11)
     pdf.cell(170, 5.5, condominio.upper(), align="L")
-    pdf.set_xy(23, top_y + 7.8)
+    pdf.set_xy(24, top_y + 8.2)
     pdf.set_font("Helvetica", "", 7.5)
-    pdf.set_text_color(203, 213, 225)
+    pdf.set_text_color(226, 232, 240)
     pdf.cell(170, 4.5, "ESTADO DE CUENTA DE MOVIMIENTOS  |  " + subtitle[:66], align="L")
 
-    pdf.set_xy(200, top_y + 2.2)
-    pdf.set_text_color(147, 197, 253)
+    pdf.set_xy(200, top_y + 2.4)
+    pdf.set_text_color(243, 181, 167)
     pdf.set_font("Helvetica", "B", 6.5)
     pdf.cell(68, 3.8, "PERIODO DE CORTE", align="R")
-    pdf.set_xy(200, top_y + 6.5)
+    pdf.set_xy(200, top_y + 7.0)
     pdf.set_text_color(255, 255, 255)
     pdf.set_font("Helvetica", "B", 9.5)
     pdf.cell(68, 5, periodo_label.upper(), align="R")
@@ -106,7 +115,7 @@ def generate_bahamas_format_pdf(
     total_morosidad = sum((ln.morosidad or 0.0) for ln in lines if not ln.is_summary)
     total_disponible = final_row.saldo_banco + final_row.saldo_efectivo
 
-    kpi_y = top_y + 16.5
+    kpi_y = top_y + 18.0
     kpis = [
         ("TOTAL DISPONIBLE", f"${total_disponible:,.2f} MXN", (220, 252, 231), (21, 128, 61)),
         ("SALDO EN BANCOS", f"${final_row.saldo_banco:,.2f} MXN", (219, 234, 254), (15, 76, 129)),
