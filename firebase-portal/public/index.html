@@ -166,17 +166,61 @@
     <!-- TAB 3: MOVIMIENTOS -->
     <section id="tab-movimientos" class="section-stack hidden">
       <div class="card" style="display:flex;flex-direction:column;gap:12px">
+        <div class="card-header" style="margin-bottom:0">
+          <div>
+            <h2 class="card-title">Movimientos del Periodo</h2>
+            <p id="movCount" class="card-sub"></p>
+          </div>
+          <button id="btnToggleManualForm" type="button" class="btn btn-primary hidden">
+            <i data-lucide="plus" style="width:15px;height:15px"></i>
+            <span>Registro manual</span>
+          </button>
+        </div>
+
+        <!-- Formulario de registro manual (Solo Admin) -->
+        <form id="manualMovForm" class="hidden" style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:var(--surface-subtle);border:1px solid var(--border-strong)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <strong style="font-size:13px">Nuevo registro manual</strong>
+            <span class="badge badge-warn"><i data-lucide="file-warning" style="width:12px;height:12px"></i> Marca sin comprobante</span>
+          </div>
+          <div class="input-row">
+            <input id="manFecha" type="date" required class="field" style="max-width:170px" />
+            <input id="manConcepto" type="text" required class="field" placeholder="Concepto (ej. Pago jardinero en efectivo / Casa 07)" />
+          </div>
+          <div class="input-row">
+            <select id="manTipo" class="field">
+              <option value="banco_out">Banco · Egreso (HABER)</option>
+              <option value="banco_in">Banco · Ingreso (DEBE)</option>
+              <option value="ef_pag">Efectivo · Pago / Gasto</option>
+              <option value="ef_dep">Efectivo · Depósito / Cuota</option>
+              <option value="morosidad">Morosidad (Adeudo pendiente)</option>
+            </select>
+            <input id="manMonto" type="number" step="0.01" min="0.01" required class="field" placeholder="Monto MXN (ej. 500.00)" style="max-width:190px" />
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-muted);cursor:pointer">
+            <input id="manSinComprobante" type="checkbox" checked style="width:16px;height:16px;accent-color:var(--accent)" />
+            <span>Marcar explícitamente como <strong>Sin comprobante adjunto</strong></span>
+          </label>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button id="btnCancelManual" type="button" class="btn btn-ghost">Cancelar</button>
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="save" style="width:14px;height:14px"></i> Guardar y recalcular
+            </button>
+          </div>
+          <div id="manualMsg" class="card-sub hidden" style="color:var(--emerald);font-weight:600"></div>
+        </form>
+
         <div class="input-row">
           <input id="searchInput" type="search" class="field" placeholder="Buscar casa, concepto, Don Lalo, jardinero, drenaje..." />
           <select id="movFilter" class="field" style="max-width:240px">
             <option value="todos">Todos los movimientos</option>
+            <option value="sin_comprobante">⚠ Sin comprobante</option>
             <option value="banco_in">Ingresos Banco (DEBE)</option>
             <option value="banco_out">Egresos Banco (HABER)</option>
             <option value="efectivo">Efectivo</option>
             <option value="morosidad">Con Morosidad</option>
           </select>
         </div>
-        <div id="movCount" class="card-sub"></div>
       </div>
       <div id="movList" style="display:flex;flex-direction:column;gap:10px"></div>
     </section>
@@ -423,39 +467,179 @@
       document.querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.mor === morFilter));
     }
 
+    let CURRENT_ROLE = "viewer";
+
     function renderMovements() {
       const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
       const f = document.getElementById("movFilter").value;
-      const rows = STATE.movimientos.filter((r) => !r.summary).filter((r) => {
-        if (f === "banco_in" && !r.debe) return false;
-        if (f === "banco_out" && !r.haber) return false;
-        if (f === "efectivo" && !(r.ef_dep || r.ef_pag)) return false;
-        if (f === "morosidad" && !r.morosidad) return false;
-        if (!q) return true;
-        return `${r.fecha || ""} ${r.concepto || ""}`.toLowerCase().includes(q);
-      });
-      document.getElementById("movCount").textContent = `Mostrando ${rows.length} movimientos`;
-      document.getElementById("movList").innerHTML = rows.map((r) => {
+      const indexed = STATE.movimientos
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) => !r.summary)
+        .filter(({ r }) => {
+          if (f === "sin_comprobante" && !r.sin_comprobante) return false;
+          if (f === "banco_in" && !r.debe) return false;
+          if (f === "banco_out" && !r.haber) return false;
+          if (f === "efectivo" && !(r.ef_dep || r.ef_pag)) return false;
+          if (f === "morosidad" && !r.morosidad) return false;
+          if (!q) return true;
+          return `${r.fecha || ""} ${r.concepto || ""}`.toLowerCase().includes(q);
+        });
+      document.getElementById("movCount").textContent = `Mostrando ${indexed.length} movimientos`;
+      document.getElementById("movList").innerHTML = indexed.map(({ r, idx }) => {
         let amt = `<span class="card-sub">Sin movimiento</span>`;
         let tag = `<span class="badge badge-info">Informativo</span>`;
         if (r.debe) { amt = `<span class="tabular" style="font-size:14.5px;font-weight:700;color:var(--emerald)">+${fmtAlways(r.debe)}</span>`; tag = `<span class="badge badge-ok">Banco · Ingreso</span>`; }
         else if (r.haber) { amt = `<span class="tabular" style="font-size:14.5px;font-weight:700;color:var(--rose)">-${fmtAlways(r.haber)}</span>`; tag = `<span class="badge badge-bad">Banco · Egreso</span>`; }
-        else if (r.ef_dep) { amt = `<span class="tabular" style="font-size:14.5px;font-weight:700;color:var(--emerald)">+${fmtAlways(r.ef_dep)}</span>`; tag = `<span class="badge badge-ok">Efectivo</span>`; }
+        else if (r.ef_dep) { amt = `<span class="tabular" style="font-size:14.5px;font-weight:700;color:var(--emerald)">+${fmtAlways(r.ef_dep)}</span>`; tag = `<span class="badge badge-ok">Efectivo · Depósito</span>`; }
+        else if (r.ef_pag) { amt = `<span class="tabular" style="font-size:14.5px;font-weight:700;color:var(--rose)">-${fmtAlways(r.ef_pag)}</span>`; tag = `<span class="badge badge-bad">Efectivo · Pago</span>`; }
         else if (r.morosidad) { amt = `<span class="tabular" style="font-size:14.5px;font-weight:700;color:var(--amber)">${fmtAlways(r.morosidad)}</span>`; tag = `<span class="badge badge-warn">Morosidad</span>`; }
+
+        const noReceiptBadge = r.sin_comprobante
+          ? `<span class="badge badge-warn"><i data-lucide="file-warning" style="width:12px;height:12px"></i> Sin comprobante</span>`
+          : "";
+        const delBtn = (CURRENT_ROLE === "admin" && r.manual)
+          ? `<button type="button" data-del-mov="${idx}" class="btn btn-ghost" style="color:var(--rose);padding:4px 8px;font-size:11px;margin-top:4px">Eliminar</button>`
+          : "";
+
         return `
           <div class="item-card">
             <div style="min-width:0">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
                 ${tag}
+                ${noReceiptBadge}
                 <span class="card-sub">${r.fecha || "Nov 2026"}</span>
               </div>
               <div style="font-size:13.5px;font-weight:600;margin-top:5px">${r.concepto}</div>
             </div>
-            <div style="flex-shrink:0">${amt}</div>
+            <div style="flex-shrink:0;text-align:right">
+              <div>${amt}</div>
+              ${delBtn}
+            </div>
           </div>
         `;
       }).join("");
+
+      document.querySelectorAll("[data-del-mov]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const removeIdx = Number(btn.dataset.delMov);
+          if (!confirm("¿Eliminar este registro manual y recalcular los saldos?")) return;
+          const updated = STATE.movimientos.filter((_, i) => i !== removeIdx);
+          await saveRecalculatedMovements(updated);
+        });
+      });
+      refreshIcons();
     }
+
+    function recalculateMovements(rawRows) {
+      if (!rawRows.length) return { rows: [], resumen: { saldo_bancos: 0, saldo_efectivo: 0, disponible_total: 0, morosidad_total: 0 } };
+      const rows = rawRows.map((r) => ({ ...r }));
+      let saldoB = Number(rows[0].saldo || 0);
+      let saldoE = Number(rows[0].ef_tot || 0);
+      let morosidadTotal = 0;
+
+      for (let i = 1; i < rows.length; i++) {
+        const r = rows[i];
+        if (r.summary) {
+          r.saldo = Math.round(saldoB * 100) / 100;
+          r.ef_tot = Math.round(saldoE * 100) / 100;
+          r.morosidad = Math.round((saldoB + saldoE) * 100) / 100;
+        } else {
+          if (r.debe) saldoB += Number(r.debe);
+          if (r.haber) saldoB -= Number(r.haber);
+          if (r.ef_dep) saldoE += Number(r.ef_dep);
+          if (r.ef_pag) saldoE -= Number(r.ef_pag);
+          if (r.morosidad) morosidadTotal += Number(r.morosidad);
+          r.saldo = Math.round(saldoB * 100) / 100;
+          r.ef_tot = Math.round(saldoE * 100) / 100;
+        }
+      }
+      return {
+        rows,
+        resumen: {
+          saldo_bancos: Math.round(saldoB * 100) / 100,
+          saldo_efectivo: Math.round(saldoE * 100) / 100,
+          disponible_total: Math.round((saldoB + saldoE) * 100) / 100,
+          morosidad_total: Math.round(morosidadTotal * 100) / 100
+        }
+      };
+    }
+
+    async function saveRecalculatedMovements(nextMovs, newExpenseItem = null) {
+      const { rows, resumen } = recalculateMovements(nextMovs);
+      const nextEgresos = [...STATE.egresos];
+      if (newExpenseItem) {
+        nextEgresos.push(newExpenseItem);
+      }
+      const condoId = condoSelect.value || "bahamas_205";
+      const periodo = periodSelect.value || "2026-11";
+      await setDoc(
+        doc(db, "condominios", condoId, "periodos", periodo),
+        {
+          movimientos: rows,
+          resumen,
+          egresos_desglose: nextEgresos,
+          updatedAt: new Date().toISOString()
+        },
+        { merge: true }
+      );
+      await loadCondoData(condoId, periodo);
+    }
+
+    // Controles del formulario manual
+    const manualForm = document.getElementById("manualMovForm");
+    const btnToggleManual = document.getElementById("btnToggleManualForm");
+    document.getElementById("manFecha").value = new Date().toISOString().slice(0, 10);
+
+    btnToggleManual.addEventListener("click", () => {
+      manualForm.classList.toggle("hidden");
+      document.getElementById("manualMsg").classList.add("hidden");
+      refreshIcons();
+    });
+    document.getElementById("btnCancelManual").addEventListener("click", () => {
+      manualForm.classList.add("hidden");
+    });
+
+    manualForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fecha = document.getElementById("manFecha").value;
+      const concepto = document.getElementById("manConcepto").value.trim().toUpperCase();
+      const tipo = document.getElementById("manTipo").value;
+      const monto = Math.round(Number(document.getElementById("manMonto").value) * 100) / 100;
+      const sinComprobante = document.getElementById("manSinComprobante").checked;
+      if (!concepto || !monto || monto <= 0) return;
+
+      const entry = {
+        fecha,
+        concepto,
+        morosidad: tipo === "morosidad" ? monto : null,
+        debe: tipo === "banco_in" ? monto : null,
+        haber: tipo === "banco_out" ? monto : null,
+        saldo: 0,
+        ef_dep: tipo === "ef_dep" ? monto : null,
+        ef_pag: tipo === "ef_pag" ? monto : null,
+        ef_tot: 0,
+        manual: true,
+        sin_comprobante: sinComprobante
+      };
+
+      const nextMovs = [...STATE.movimientos];
+      const lastSummaryIdx = nextMovs.findIndex((r, idx) => idx > 0 && r.summary);
+      if (lastSummaryIdx >= 0) {
+        nextMovs.splice(lastSummaryIdx, 0, entry);
+      } else {
+        nextMovs.push(entry);
+      }
+
+      const newExp = (tipo === "banco_out" || tipo === "ef_pag") ? { label: concepto, val: monto } : null;
+      await saveRecalculatedMovements(nextMovs, newExp);
+
+      document.getElementById("manConcepto").value = "";
+      document.getElementById("manMonto").value = "";
+      document.getElementById("manSinComprobante").checked = true;
+      const msg = document.getElementById("manualMsg");
+      msg.textContent = "✅ Registro manual guardado en Firestore y saldos recalculados.";
+      msg.classList.remove("hidden");
+    });
 
     document.querySelectorAll(".pill").forEach((b) => b.addEventListener("click", () => { morFilter = b.dataset.mor; renderUnits(); }));
     document.getElementById("searchInput").addEventListener("input", renderMovements);
@@ -543,10 +727,14 @@
         </a>
       `).join("");
 
-      document.getElementById("officialBody").innerHTML = STATE.movimientos.map((r) => `
+      document.getElementById("officialBody").innerHTML = STATE.movimientos.map((r) => {
+        const conceptoText = r.sin_comprobante
+          ? `${r.concepto || ""} <span style="color:var(--amber);font-weight:700;font-size:10px">[SIN COMPROBANTE]</span>`
+          : (r.concepto || "");
+        return `
         <tr class="${r.summary ? "summary-row" : ""}">
           <td style="text-align:center;white-space:nowrap">${r.fecha || ""}</td>
-          <td>${r.concepto || ""}</td>
+          <td>${conceptoText}</td>
           <td class="tabular" style="text-align:right;color:${r.morosidad && !r.summary ? "var(--rose)" : "inherit"};font-weight:${r.morosidad && !r.summary ? "600" : "inherit"}">${fmt(r.morosidad)}</td>
           <td class="tabular" style="text-align:right;color:var(--emerald)">${fmt(r.debe)}</td>
           <td class="tabular" style="text-align:right;color:var(--rose)">${fmt(r.haber)}</td>
@@ -554,8 +742,8 @@
           <td class="tabular" style="text-align:right;color:var(--emerald)">${fmt(r.ef_dep)}</td>
           <td class="tabular" style="text-align:right;color:var(--rose)">${fmt(r.ef_pag)}</td>
           <td class="tabular" style="text-align:right;font-weight:600">${fmtAlways(r.ef_tot)}</td>
-        </tr>
-      `).join("");
+        </tr>`;
+      }).join("");
 
       renderExpensesChart();
       renderUnits();
@@ -612,10 +800,12 @@
           return;
         }
         const role = authDoc.data().role || "viewer";
+        CURRENT_ROLE = role;
         document.getElementById("userPhoto").src = user.photoURL || "";
         document.getElementById("userBadge").textContent = `${user.displayName || user.email} · ${role === "admin" ? "Administrador" : "Residente"}`;
         document.getElementById("tabAdminBtn").classList.toggle("hidden", role !== "admin");
         document.getElementById("mobAdminBtn").classList.toggle("hidden", role !== "admin");
+        btnToggleManual.classList.toggle("hidden", role !== "admin");
 
         await loadCondoCatalog();
         if (role === "admin") {
