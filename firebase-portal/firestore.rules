@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/authorized_users/$(request.auth.token.email));
+    }
+
+    function isAuthorized() {
+      return isSignedIn() && exists(/databases/$(database)/documents/authorized_users/$(request.auth.token.email));
+    }
+
+    function isAdmin() {
+      return isAuthorized() && userDoc().data.role == "admin";
+    }
+
+    // Lista de correos autorizados: cada usuario puede leer su propio registro; solo admin gestiona la lista
+    match /authorized_users/{email} {
+      allow read: if isSignedIn() && (request.auth.token.email == email || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // Datos financieros de condominios: 100% protegidos en el servidor (nadie sin sesión autorizada puede leer)
+    match /condominios/{condoId}/{document=**} {
+      allow read: if isAuthorized();
+      allow write: if isAdmin();
+    }
+  }
+}
