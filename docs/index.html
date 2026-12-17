@@ -189,15 +189,15 @@
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, collection, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    const sameOriginAuthDomain =
-      window.location.hostname === "mg-habita.web.app" ||
-      window.location.hostname === "mg-habita.firebaseapp.com"
-        ? window.location.hostname
-        : "mg-habita.firebaseapp.com";
+    // Redirigir automáticamente a mg-habita.firebaseapp.com para que el dominio coincida
+    // con el redirect_uri oficial de Google OAuth y sea same-origin en iPhone (iOS)
+    if (window.location.hostname === "mg-habita.web.app") {
+      window.location.replace("https://mg-habita.firebaseapp.com" + window.location.pathname + window.location.search);
+    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyDChA11xOeVE-ViV2me3XPLcZpvuN4Y1yg",
-      authDomain: sameOriginAuthDomain,
+      authDomain: "mg-habita.firebaseapp.com",
       projectId: "mg-habita",
       storageBucket: "mg-habita.firebasestorage.app",
       messagingSenderId: "942269274283",
