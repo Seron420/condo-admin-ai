@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <title>MG Habita · Portal de Condominios</title>
+  <title>MG Habita · Condominio Bahamas 205</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -14,7 +14,7 @@
       --foreground: #0f172a;
       --muted-foreground: #64748b;
       --placeholder: #94a3b8;
-      --primary: #2563eb;
+      --primary: #1d4ed8;
       --primary-foreground: #ffffff;
       --secondary: #e2e8f0;
       --secondary-foreground: #1e293b;
@@ -50,98 +50,117 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
     @media print {
+      @page { size: landscape; margin: 10mm; }
       .no-print { display: none !important; }
       body { background: #ffffff !important; color: #111827 !important; }
-      .print-card { border: 1px solid #d1d5db !important; box-shadow: none !important; }
+      .print-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
     }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
-  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 pb-24 sm:pb-8">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 pb-24 sm:pb-8">
 
-    <!-- App Top Bar -->
+    <!-- Top Header -->
     <header class="no-print bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm shrink-0">
             MH
           </div>
           <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">MG Habita · Condominio Bahamas 205</h1>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">CONDOMINIO BAHAMAS 205</h1>
             <p class="text-xs text-[var(--muted-foreground)] truncate">
-              Portal móvil · Google Drive + Gemini + Telegram
+              Corte: Noviembre 2026 · Administración MG Habita
             </p>
           </div>
         </div>
-        <button
-          id="btnPrint"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer shrink-0"
-        >
-          <span>🖨️</span>
-          <span class="hidden sm:inline">Estado de Cuenta PDF</span>
-          <span class="sm:hidden">PDF</span>
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="./Estado_Cuenta_Bahamas_205_2026-11.pdf"
+            download="Estado_Cuenta_Bahamas_205_2026-11.pdf"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition"
+          >
+            <span>⬇️</span>
+            <span>Descargar PDF</span>
+          </a>
+          <button
+            id="btnPrint"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] text-xs font-semibold hover:bg-[var(--background)] transition cursor-pointer"
+          >
+            <span>🖨️</span>
+            <span class="hidden sm:inline">Imprimir</span>
+          </button>
+        </div>
       </div>
 
       <!-- Desktop Tabs -->
-      <nav class="hidden sm:flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--border)]" role="tablist">
+      <nav class="hidden sm:flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--border)]">
         <button data-tab="resumen" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">📊 Resumen</button>
-        <button data-tab="conciliacion" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">💳 Conciliación SPEI</button>
-        <button data-tab="cotizaciones" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">⚖️ Cotizaciones</button>
-        <button data-tab="documentos" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">📂 Documentos</button>
-        <button data-tab="estado" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">🧾 Edo. de Cuenta</button>
+        <button data-tab="cuotas" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">💳 Cuotas y Morosidad</button>
+        <button data-tab="movimientos" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">📂 Movimientos (22)</button>
+        <button data-tab="estado" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">🧾 Estado de Cuenta (Formato Oficial)</button>
       </nav>
     </header>
 
-    <!-- TAB 1: RESUMEN -->
+    <!-- ========================================================= -->
+    <!-- TAB 1: RESUMEN                                            -->
+    <!-- ========================================================= -->
     <section id="tab-resumen" class="space-y-4">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
-          <p class="text-xs text-[var(--muted-foreground)]">Disponible Bancos</p>
-          <p class="text-lg sm:text-xl font-bold mt-1 tabular-nums text-[var(--success)]">$6,078.55</p>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">Saldo al corte</p>
+          <p class="text-xs text-[var(--muted-foreground)]">Disponible Total (30 Nov)</p>
+          <p class="text-lg sm:text-xl font-bold mt-1 tabular-nums text-[var(--success)]">$12,738.87</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">Inicial 31 Oct: $11,087.67</p>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
-          <p class="text-xs text-[var(--muted-foreground)]">Disponible Efectivo</p>
-          <p class="text-lg sm:text-xl font-bold mt-1 tabular-nums text-[var(--primary)]">$10,210.12</p>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">Caja chica</p>
+          <p class="text-xs text-[var(--muted-foreground)]">Saldo en Bancos</p>
+          <p class="text-lg sm:text-xl font-bold mt-1 tabular-nums text-[var(--primary)]">$2,528.75</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">+$9,350.20 / -$8,799.00</p>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
-          <p class="text-xs text-[var(--muted-foreground)]">Total Disponible</p>
-          <p class="text-lg sm:text-xl font-bold mt-1 tabular-nums">$16,288.67</p>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">Bancos + Efectivo</p>
+          <p class="text-xs text-[var(--muted-foreground)]">Saldo en Efectivo</p>
+          <p class="text-lg sm:text-xl font-bold mt-1 tabular-nums">$10,210.12</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">+$1,100.00 (Casa 03)</p>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
-          <p class="text-xs text-[var(--muted-foreground)]">Cuota Ordinaria</p>
-          <p class="text-lg sm:text-xl font-bold mt-1 tabular-nums text-[var(--warning)]">$1,100.00</p>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">12 casas registradas</p>
+          <p class="text-xs text-[var(--muted-foreground)]">Morosidad Registrada</p>
+          <p class="text-lg sm:text-xl font-bold mt-1 tabular-nums text-[var(--error)]">$9,850.00</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">Terreno, Casa 10, 05 y 06</p>
         </div>
       </div>
 
+      <!-- Egresos del mes + Accesos Drive -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">Egresos recientes</h2>
-            <span class="text-xs text-[var(--muted-foreground)]">MXN</span>
+            <h2 class="text-sm font-bold">Desglose de egresos (Noviembre 2026)</h2>
+            <span class="text-xs font-bold tabular-nums text-[var(--error)]">$8,799.00 MXN</span>
           </div>
-          <div id="categoryBars" class="space-y-3"></div>
+          <div id="expenseBars" class="space-y-3"></div>
         </div>
 
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
-          <h2 class="text-sm font-bold">Accesos directos en Google Drive</h2>
+          <h2 class="text-sm font-bold">Documentos y accesos rápidos</h2>
           <div class="space-y-2.5 text-xs">
-            <a href="https://drive.google.com/drive/folders/19LlmfK4G2MlSphDRbDO-xXT5TV4nrwCM" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 hover:border-[var(--primary)] transition">
+            <a href="./Estado_Cuenta_Bahamas_205_2026-11.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 hover:border-[var(--primary)] transition">
               <div>
-                <p class="font-semibold">📁 Carpeta raíz CondoAdmin_AI</p>
-                <p class="text-[var(--muted-foreground)]">01_Por_Procesar, 02_Procesados y Registros</p>
+                <p class="font-semibold">🧾 Estado de Cuenta PDF (Formato MENSUAL)</p>
+                <p class="text-[var(--muted-foreground)]">Bancos + Efectivo + Morosidad · Nov 2026</p>
               </div>
-              <span class="text-[var(--link)] font-semibold">Abrir ↗</span>
+              <span class="text-[var(--link)] font-semibold">Abrir PDF ↗</span>
+            </a>
+            <a href="https://drive.google.com/file/d/18_vE9T6Vidt5Bgvx7yMLiCn5g0TIZPH0/view" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 hover:border-[var(--primary)] transition">
+              <div>
+                <p class="font-semibold">☁️ PDF respaldado en Google Drive</p>
+                <p class="text-[var(--muted-foreground)]">CondoAdmin_AI/Registros/</p>
+              </div>
+              <span class="text-[var(--link)] font-semibold">Ver en Drive ↗</span>
             </a>
             <a href="https://drive.google.com/drive/folders/1LcQCCcDT4jQ_w7YOmL1pu85ppDYy2r8N" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 hover:border-[var(--primary)] transition">
               <div>
                 <p class="font-semibold">📤 Subir nuevos tickets / SPEI</p>
-                <p class="text-[var(--muted-foreground)]">Abre directo 01_Por_Procesar en tu celular</p>
+                <p class="text-[var(--muted-foreground)]">Carpeta 01_Por_Procesar en Google Drive</p>
               </div>
               <span class="text-[var(--link)] font-semibold">Subir ↗</span>
             </a>
@@ -150,117 +169,162 @@
       </div>
     </section>
 
-    <!-- TAB 2: CONCILIACIÓN -->
-    <section id="tab-conciliacion" class="hidden space-y-4">
+    <!-- ========================================================= -->
+    <!-- TAB 2: CUOTAS Y MOROSIDAD POR CASA                        -->
+    <!-- ========================================================= -->
+    <section id="tab-cuotas" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
-        <h2 class="text-base font-bold">Control de Cuotas · Condominio Bahamas 205</h2>
-        <p class="text-xs text-[var(--muted-foreground)]">Cuota mensual: $1,100.00 MXN · Separación Bancos y Efectivo</p>
+        <h2 class="text-base font-bold">Estatus por Unidad · Noviembre 2026</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">Cuota ordinaria: $1,100.00 MXN · Incluye cuotas extraordinarias de drenaje</p>
         <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1">
-          <button data-mor="todos" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Todas</button>
-          <button data-mor="al_corriente" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">🟢 Al corriente</button>
-          <button data-mor="extra" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">🔵 Extra / Adelanto</button>
-          <button data-mor="moroso" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">🔴 Pendiente</button>
+          <button data-mor="todos" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Todas (11)</button>
+          <button data-mor="al_corriente" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">🟢 Al corriente (6)</button>
+          <button data-mor="con_adeudo_extra" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">🟡 Debe extra drenaje (2)</button>
+          <button data-mor="moroso" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">🔴 Sin pago / Moroso (3)</button>
         </div>
       </div>
       <div id="unitList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- TAB 3: COTIZACIONES -->
-    <section id="tab-cotizaciones" class="hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2 shadow-sm">
-        <h2 class="text-base font-bold">Comparador de Cotizaciones</h2>
-        <p class="text-xs text-[var(--muted-foreground)]">
-          Sube 2 o más cotizaciones en PDF a <strong>01_Por_Procesar</strong> para ver aquí el cuadro comparativo automático generado por Gemini (precio, garantía, tiempo de entrega y recomendación).
-        </p>
-      </div>
-    </section>
-
-    <!-- TAB 4: DOCUMENTOS -->
-    <section id="tab-documentos" class="hidden space-y-4">
+    <!-- ========================================================= -->
+    <!-- TAB 3: MOVIMIENTOS COMPLETOS                              -->
+    <!-- ========================================================= -->
+    <section id="tab-movimientos" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="Buscar casa, concepto o medio de pago (banco / efectivo)..."
-          class="w-full rounded-xl bg-[var(--background)] border border-[var(--border)] px-3.5 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-        />
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Buscar casa, concepto, Don Lalo, jardinero, drenaje..."
+            class="flex-1 rounded-xl bg-[var(--background)] border border-[var(--border)] px-3.5 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          />
+          <select id="movFilter" class="rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)]">
+            <option value="todos">Todos los movimientos</option>
+            <option value="banco_in">Ingresos Banco (DEBE)</option>
+            <option value="banco_out">Egresos Banco (HABER)</option>
+            <option value="efectivo">Efectivo</option>
+            <option value="morosidad">Con Morosidad</option>
+          </select>
+        </div>
+        <div id="movCount" class="text-xs text-[var(--muted-foreground)]"></div>
       </div>
-      <div id="docList" class="space-y-2.5"></div>
+      <div id="movList" class="space-y-2.5"></div>
     </section>
 
-    <!-- TAB 5: ESTADO DE CUENTA -->
+    <!-- ========================================================= -->
+    <!-- TAB 4: ESTADO DE CUENTA FORMATO EXACTO MENSUAL MAYTE      -->
+    <!-- ========================================================= -->
     <section id="tab-estado" class="hidden space-y-4">
-      <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 border-b border-[var(--border)] pb-4">
-          <div>
-            <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Estado de Cuenta de Movimientos</p>
-            <h2 class="text-xl font-bold mt-1">CONDOMINIO BAHAMAS 205</h2>
-          </div>
-          <div class="text-xs text-[var(--muted-foreground)] sm:text-right">
-            <p class="font-semibold text-[var(--foreground)]">Administración MG Habita</p>
-            <p id="stmtDate"></p>
-          </div>
+      <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4 shadow-sm">
+        <div class="text-center border-b border-[var(--border)] pb-3 space-y-1">
+          <h2 class="text-base sm:text-lg font-extrabold tracking-wide">CONDOMINIO BAHAMAS 205</h2>
+          <p class="text-xs sm:text-sm font-bold text-[var(--primary)]">ESTADO DE CUENTA DE MOVIMIENTOS</p>
+          <p class="text-xs text-[var(--muted-foreground)]">APORTACIONES DE MANTENIMIENTO Y TRANSFERENCIAS AL ADMINISTRADOR — NOVIEMBRE 2026</p>
         </div>
+
         <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse">
+          <table class="w-full text-xs border-collapse min-w-[780px]">
             <thead>
-              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                <th class="py-2 pr-3">Fecha</th>
-                <th class="py-2 pr-3">Concepto</th>
-                <th class="py-2 pr-3">Medio</th>
-                <th class="py-2 text-right">Monto</th>
+              <tr>
+                <th colspan="3" class="border border-[var(--border)] bg-[var(--background)] py-1.5 px-2"></th>
+                <th colspan="3" class="border border-[var(--border)] bg-blue-500/15 text-[var(--primary)] py-1.5 px-2 text-center font-bold tracking-widest">B A N C O S</th>
+                <th colspan="3" class="border border-[var(--border)] bg-green-500/15 text-[var(--success)] py-1.5 px-2 text-center font-bold tracking-widest">E F E C T I V O</th>
+              </tr>
+              <tr class="bg-[var(--primary)] text-[var(--primary-foreground)]">
+                <th class="border border-[var(--border)] py-2 px-2 text-center">FECHA</th>
+                <th class="border border-[var(--border)] py-2 px-2 text-left">C O N C E P T O</th>
+                <th class="border border-[var(--border)] py-2 px-2 text-right">MOROSIDAD</th>
+                <th class="border border-[var(--border)] py-2 px-2 text-right">DEBE</th>
+                <th class="border border-[var(--border)] py-2 px-2 text-right">HABER</th>
+                <th class="border border-[var(--border)] py-2 px-2 text-right">SALDO</th>
+                <th class="border border-[var(--border)] py-2 px-2 text-right">DEPOSITOS</th>
+                <th class="border border-[var(--border)] py-2 px-2 text-right">PAGOS</th>
+                <th class="border border-[var(--border)] py-2 px-2 text-right">TOTAL</th>
               </tr>
             </thead>
-            <tbody id="stmtBody" class="divide-y divide-[var(--border)]"></tbody>
+            <tbody id="officialTableBody"></tbody>
           </table>
         </div>
       </div>
     </section>
+
   </div>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="no-print sm:hidden fixed bottom-0 inset-x-0 bg-[var(--card)] border-t border-[var(--border)] px-2 py-2 grid grid-cols-5 gap-1 z-50">
+  <nav class="no-print sm:hidden fixed bottom-0 inset-x-0 bg-[var(--card)] border-t border-[var(--border)] px-2 py-2 grid grid-cols-4 gap-1 z-50">
     <button data-tab="resumen" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>📊</span><span>Inicio</span></button>
-    <button data-tab="conciliacion" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>💳</span><span>Cuotas</span></button>
-    <button data-tab="cotizaciones" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>⚖️</span><span>Cotiz.</span></button>
-    <button data-tab="documentos" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>📂</span><span>Movs</span></button>
-    <button data-tab="estado" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>🧾</span><span>PDF</span></button>
+    <button data-tab="cuotas" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>💳</span><span>Cuotas</span></button>
+    <button data-tab="movimientos" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>📂</span><span>Movs</span></button>
+    <button data-tab="estado" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>🧾</span><span>Edo. Cta</span></button>
   </nav>
 
   <script>
-    const fmtMXN = (n) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(n);
-    const CHART_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)"];
+    const fmt = (n) => (n === null || n === undefined || Math.abs(n) < 0.001)
+      ? ""
+      : new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(n);
+    const fmtAlways = (n) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(n);
+    const CHART_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
-    const UNITS = [
-      { unidad: "Casa 03", pagado: 1100, medio: "efectivo", estatus: "al_corriente", nota: "Mantenimiento Noviembre" },
-      { unidad: "Casa 04", pagado: 1100, medio: "banco", estatus: "al_corriente", nota: "Mantenimiento Noviembre" },
-      { unidad: "Casa 05", pagado: 1100, medio: "banco", estatus: "al_corriente", nota: "Pendiente extra drenaje $650" },
-      { unidad: "Casa 06", pagado: 2750, medio: "banco", estatus: "extra", nota: "Mant. $2,400 + Extra drenaje $350" },
-      { unidad: "Casa 07", pagado: 0, medio: "—", estatus: "moroso", nota: "Pendiente Noviembre" }
+    // Filas exactas de MENSUAL MAYTE (4).xlsx — CONDOMINIO BAHAMAS 205 (Noviembre 2026)
+    const STATEMENT_ROWS = [
+      { fecha: "", concepto: "TOTAL DISPONIBLE AL 31 DE OCTUBRE 2026 EFECTIVO Y BANCOS", morosidad: 11087.67, debe: null, haber: null, saldo: 1977.55, ef_dep: null, ef_pag: null, ef_tot: 9110.12, summary: true },
+      { fecha: "", concepto: "INTERNET", morosidad: null, debe: null, haber: 349.00, saldo: 1628.55, ef_dep: null, ef_pag: null, ef_tot: 9110.12 },
+      { fecha: "", concepto: "LIMPIEZA AREA COMUN (DON LALO)", morosidad: null, debe: null, haber: 500.00, saldo: 1128.55, ef_dep: null, ef_pag: null, ef_tot: 9110.12 },
+      { fecha: "2026-11-10", concepto: "MANTENIMIENTO CASA 03, MES DE NOVIEMBRE", morosidad: null, debe: null, haber: null, saldo: 1128.55, ef_dep: 1100.00, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "2026-11-10", concepto: "MANTENIMIENTO CASA 04, MES DE NOVIEMBRE", morosidad: null, debe: 1100.00, haber: null, saldo: 2228.55, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "2026-11-10", concepto: "MANTENIMIENTO CASA 05, MES DE NOVIEMBRE", morosidad: null, debe: 1100.00, haber: null, saldo: 3328.55, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "CUOTA EXTRAORDINARIA CASA 05 POR ARREGLO DE DRENAJE OCTUBRE", morosidad: 650.00, debe: null, haber: null, saldo: 3328.55, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "2026-11-10", concepto: "MANTENIMIENTO CASA 06, MES DE NOVIEMBRE", morosidad: null, debe: 2400.00, haber: null, saldo: 5728.55, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "CUOTA EXTRAORDINARIA CASA 06 POR ARREGLO DE DRENAJE OCTUBRE", morosidad: 650.00, debe: null, haber: null, saldo: 5728.55, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "CUOTA EXTRAORDINARIA CASA 06 POR ARREGLO DE DRENAJE JUNIO", morosidad: null, debe: 350.00, haber: null, saldo: 6078.55, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "MANTENIMIENTO CASA 07, MES DE NOVIEMBRE (SIN PAGO)", morosidad: null, debe: null, haber: null, saldo: 6078.55, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "2026-11-10", concepto: "MANTENIMIENTO CASA 08, MES DE NOVIEMBRE", morosidad: null, debe: 1100.00, haber: null, saldo: 7178.55, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "MANTENIMIENTO CASA 09, MES DE NOVIEMBRE", morosidad: null, debe: 1100.09, haber: null, saldo: 8278.64, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "MANTENIMIENTO CASA 10, NOVIEMBRE (SIN PAGO DESDE MAYO 2024)", morosidad: null, debe: null, haber: null, saldo: 8278.64, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "CUOTAS EXTS CASA 10 POR ARREGLO DE DRENAJE JUN Y OCT 2026", morosidad: 1000.00, debe: null, haber: null, saldo: 8278.64, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "MANTENIMIENTO CASA 11, MES DE NOVIEMBRE", morosidad: null, debe: 1100.11, haber: null, saldo: 9378.75, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "2026-11-10", concepto: "MANTENIMIENTO CASA 12, MES DE NOVIEMBRE", morosidad: null, debe: 1100.00, haber: null, saldo: 10478.75, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "MANTENIMIENTO TERRENO, NOVIEMBRE (SIN PAGO DESDE MAY 2026)", morosidad: 7200.00, debe: null, haber: null, saldo: 10478.75, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "CUOTA EXTRAORDINARIA TERRENO POR ARREGLO DE DRENAJE JUNIO", morosidad: 350.00, debe: null, haber: null, saldo: 10478.75, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "2026-11-15", concepto: "1° QNA MAYO MAYTE", morosidad: null, debe: null, haber: 1750.00, saldo: 8728.75, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "2026-11-18", concepto: "JARDINERO", morosidad: null, debe: null, haber: 3700.00, saldo: 5028.75, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "2026-11-18", concepto: "FUMIGANTE", morosidad: null, debe: null, haber: 750.00, saldo: 4278.75, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "2026-11-30", concepto: "2° QNA MAYO MAYTE", morosidad: null, debe: null, haber: 1750.00, saldo: 2528.75, ef_dep: null, ef_pag: null, ef_tot: 10210.12 },
+      { fecha: "", concepto: "TOTAL DISPONIBLE AL 30 DE NOVIEMBRE 2026 EFECTIVO Y BANCOS", morosidad: 12738.87, debe: null, haber: null, saldo: 2528.75, ef_dep: null, ef_pag: null, ef_tot: 10210.12, summary: true }
     ];
 
-    const MOVS = [
-      { fecha: "2026-11-10", concepto: "Internet áreas comunes", tipo: "egreso", cat: "Servicios", medio: "banco", monto: 349 },
-      { fecha: "2026-11-10", concepto: "Limpieza área común (Don Lalo)", tipo: "egreso", cat: "Limpieza", medio: "banco", monto: 500 },
-      { fecha: "2026-11-10", concepto: "Mantenimiento Casa 03 (Noviembre)", tipo: "ingreso", cat: "Cuota", medio: "efectivo", monto: 1100 },
-      { fecha: "2026-11-10", concepto: "Mantenimiento Casa 04 (Noviembre)", tipo: "ingreso", cat: "Cuota", medio: "banco", monto: 1100 },
-      { fecha: "2026-11-10", concepto: "Mantenimiento Casa 05 (Noviembre)", tipo: "ingreso", cat: "Cuota", medio: "banco", monto: 1100 },
-      { fecha: "2026-11-10", concepto: "Mantenimiento Casa 06 (Noviembre)", tipo: "ingreso", cat: "Cuota", medio: "banco", monto: 2400 },
-      { fecha: "2026-11-10", concepto: "Cuota Extraordinaria Drenaje Casa 06", tipo: "ingreso", cat: "Extraordinaria", medio: "banco", monto: 350 }
+    const UNITS = [
+      { unidad: "Casa 03", pagado: 1100.00, adeudo: 0, medio: "efectivo", estatus: "al_corriente", nota: "Mantenimiento Noviembre en efectivo" },
+      { unidad: "Casa 04", pagado: 1100.00, adeudo: 0, medio: "banco", estatus: "al_corriente", nota: "Mantenimiento Noviembre" },
+      { unidad: "Casa 05", pagado: 1100.00, adeudo: 650, medio: "banco", estatus: "con_adeudo_extra", nota: "Pagó Nov · Debe extra drenaje Oct ($650)" },
+      { unidad: "Casa 06", pagado: 2750.00, adeudo: 650, medio: "banco", estatus: "con_adeudo_extra", nota: "Pagó $2,400 + $350 Jun · Debe extra Oct ($650)" },
+      { unidad: "Casa 07", pagado: 0.00, adeudo: 1100, medio: "—", estatus: "moroso", nota: "Sin pago de Noviembre registrado" },
+      { unidad: "Casa 08", pagado: 1100.00, adeudo: 0, medio: "banco", estatus: "al_corriente", nota: "Mantenimiento Noviembre" },
+      { unidad: "Casa 09", pagado: 1100.09, adeudo: 0, medio: "banco", estatus: "al_corriente", nota: "Mantenimiento Noviembre" },
+      { unidad: "Casa 10", pagado: 0.00, adeudo: 1000, medio: "—", estatus: "moroso", nota: "Sin pago desde Mayo 2024 + $1,000 extra drenaje" },
+      { unidad: "Casa 11", pagado: 1100.11, adeudo: 0, medio: "banco", estatus: "al_corriente", nota: "Mantenimiento Noviembre" },
+      { unidad: "Casa 12", pagado: 1100.00, adeudo: 0, medio: "banco", estatus: "al_corriente", nota: "Mantenimiento Noviembre" },
+      { unidad: "Terreno", pagado: 0.00, adeudo: 7550, medio: "—", estatus: "moroso", nota: "Sin pago desde Mayo 2026 ($7,200 + $350 drenaje)" }
     ];
 
     let morFilter = "todos";
 
     function renderOverview() {
-      const egresos = MOVS.filter((m) => m.tipo === "egreso");
-      const total = egresos.reduce((s, m) => s + m.monto, 0);
-      document.getElementById("categoryBars").innerHTML = egresos.map((m, i) => {
-        const pct = Math.round((m.monto / total) * 100);
+      const expenses = [
+        { label: "Jardinero", val: 3700 },
+        { label: "Administración Mayte (1° y 2° Qna)", val: 3500 },
+        { label: "Fumigante", val: 750 },
+        { label: "Limpieza Área Común (Don Lalo)", val: 500 },
+        { label: "Internet", val: 349 }
+      ];
+      const total = expenses.reduce((s, e) => s + e.val, 0);
+      document.getElementById("expenseBars").innerHTML = expenses.map((e, i) => {
+        const pct = Math.round((e.val / total) * 100);
         return `
           <div class="space-y-1">
             <div class="flex justify-between text-xs">
-              <span class="font-medium">${m.concepto}</span>
-              <span class="tabular-nums text-[var(--muted-foreground)]">${fmtMXN(m.monto)} (${pct}%)</span>
+              <span class="font-medium">${e.label}</span>
+              <span class="tabular-nums text-[var(--muted-foreground)]">${fmtAlways(e.val)} (${pct}%)</span>
             </div>
             <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
               <div class="h-full rounded-full" style="width:${pct}%; background:${CHART_COLORS[i % CHART_COLORS.length]};"></div>
@@ -268,26 +332,14 @@
           </div>
         `;
       }).join("");
-
-      document.getElementById("stmtDate").textContent = `Generado: ${new Date().toLocaleDateString("es-MX")}`;
-      document.getElementById("stmtBody").innerHTML = MOVS.map((m) => `
-        <tr>
-          <td class="py-2 pr-3 whitespace-nowrap">${m.fecha}</td>
-          <td class="py-2 pr-3 font-medium">${m.concepto}</td>
-          <td class="py-2 pr-3 uppercase text-[var(--muted-foreground)]">${m.medio}</td>
-          <td class="py-2 text-right font-semibold tabular-nums ${m.tipo === "ingreso" ? "text-[var(--success)]" : "text-[var(--error)]"}">
-            ${m.tipo === "ingreso" ? "+" : "-"}${fmtMXN(m.monto)}
-          </td>
-        </tr>
-      `).join("");
     }
 
     function renderUnits() {
       const list = morFilter === "todos" ? UNITS : UNITS.filter((u) => u.estatus === morFilter);
       const badge = {
         al_corriente: `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-green-500/15 text-[var(--success)]">Al corriente</span>`,
-        extra: `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-500/15 text-[var(--primary)]">Extra / Adelanto</span>`,
-        moroso: `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-500/15 text-[var(--error)]">Pendiente</span>`
+        con_adeudo_extra: `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-[var(--warning)]">Debe extra</span>`,
+        moroso: `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-500/15 text-[var(--error)]">Moroso</span>`
       };
       document.getElementById("unitList").innerHTML = list.map((u) => `
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
@@ -299,8 +351,10 @@
             <p class="text-xs text-[var(--muted-foreground)] mt-1">${u.nota}</p>
           </div>
           <div class="text-right shrink-0">
-            <p class="text-sm font-bold tabular-nums">${fmtMXN(u.pagado)}</p>
-            <p class="text-xs uppercase text-[var(--muted-foreground)]">${u.medio}</p>
+            <p class="text-sm font-bold tabular-nums">${fmtAlways(u.pagado)}</p>
+            <p class="text-xs ${u.adeudo > 0 ? "text-[var(--error)] font-semibold" : "text-[var(--muted-foreground)] uppercase"}">
+              ${u.adeudo > 0 ? `Debe ${fmtAlways(u.adeudo)}` : u.medio}
+            </p>
           </div>
         </div>
       `).join("");
@@ -313,24 +367,60 @@
       });
     }
 
-    function renderDocs() {
+    function renderMovements() {
       const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const filtered = MOVS.filter((m) => !q || `${m.concepto} ${m.medio} ${m.cat}`.toLowerCase().includes(q));
-      document.getElementById("docList").innerHTML = filtered.map((m) => `
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
-          <div class="min-w-0">
-            <p class="text-xs text-[var(--muted-foreground)]">${m.fecha} · <span class="uppercase font-semibold">${m.medio}</span></p>
-            <p class="text-sm font-semibold mt-0.5">${m.concepto}</p>
+      const f = document.getElementById("movFilter").value;
+      const rows = STATEMENT_ROWS.filter((r) => !r.summary).filter((r) => {
+        if (f === "banco_in" && !r.debe) return false;
+        if (f === "banco_out" && !r.haber) return false;
+        if (f === "efectivo" && !(r.ef_dep || r.ef_pag)) return false;
+        if (f === "morosidad" && !r.morosidad) return false;
+        if (!q) return true;
+        return `${r.fecha} ${r.concepto}`.toLowerCase().includes(q);
+      });
+      document.getElementById("movCount").textContent = `Mostrando ${rows.length} movimientos`;
+      document.getElementById("movList").innerHTML = rows.map((r) => {
+        let amtHtml = `<span class="text-xs text-[var(--muted-foreground)]">Sin movimiento</span>`;
+        let tag = "Informativo";
+        if (r.debe) { amtHtml = `<span class="text-sm font-bold tabular-nums text-[var(--success)]">+${fmtAlways(r.debe)}</span>`; tag = "Banco · Ingreso"; }
+        else if (r.haber) { amtHtml = `<span class="text-sm font-bold tabular-nums text-[var(--error)]">-${fmtAlways(r.haber)}</span>`; tag = "Banco · Egreso"; }
+        else if (r.ef_dep) { amtHtml = `<span class="text-sm font-bold tabular-nums text-[var(--success)]">+${fmtAlways(r.ef_dep)}</span>`; tag = "Efectivo · Depósito"; }
+        else if (r.morosidad) { amtHtml = `<span class="text-sm font-bold tabular-nums text-[var(--warning)]">${fmtAlways(r.morosidad)}</span>`; tag = "Morosidad"; }
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
+            <div class="min-w-0">
+              <p class="text-xs text-[var(--muted-foreground)]">${r.fecha || "Nov 2026"} · <span class="font-semibold">${tag}</span></p>
+              <p class="text-sm font-semibold mt-0.5">${r.concepto}</p>
+            </div>
+            <div class="text-right shrink-0">${amtHtml}</div>
           </div>
-          <p class="text-sm font-bold tabular-nums shrink-0 ${m.tipo === "ingreso" ? "text-[var(--success)]" : "text-[var(--error)]"}">
-            ${m.tipo === "ingreso" ? "+" : "-"}${fmtMXN(m.monto)}
-          </p>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+    }
+
+    function renderOfficialTable() {
+      document.getElementById("officialTableBody").innerHTML = STATEMENT_ROWS.map((r) => {
+        const rowClass = r.summary
+          ? "bg-blue-500/15 font-bold"
+          : "hover:bg-[var(--background)]";
+        return `
+          <tr class="${rowClass}">
+            <td class="border border-[var(--border)] py-1.5 px-2 text-center whitespace-nowrap">${r.fecha}</td>
+            <td class="border border-[var(--border)] py-1.5 px-2">${r.concepto}</td>
+            <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums ${r.morosidad && !r.summary ? "text-[var(--error)] font-semibold" : ""}">${fmt(r.morosidad)}</td>
+            <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums text-[var(--success)]">${fmt(r.debe)}</td>
+            <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums text-[var(--error)]">${fmt(r.haber)}</td>
+            <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums font-semibold">${fmtAlways(r.saldo)}</td>
+            <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums text-[var(--success)]">${fmt(r.ef_dep)}</td>
+            <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums text-[var(--error)]">${fmt(r.ef_pag)}</td>
+            <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums font-semibold">${fmtAlways(r.ef_tot)}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function setTab(tab) {
-      ["resumen", "conciliacion", "cotizaciones", "documentos", "estado"].forEach((t) => {
+      ["resumen", "cuotas", "movimientos", "estado"].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -349,12 +439,14 @@
 
     document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
     document.querySelectorAll(".mor-btn").forEach((b) => b.addEventListener("click", () => { morFilter = b.dataset.mor; renderUnits(); }));
-    document.getElementById("searchInput").addEventListener("input", renderDocs);
-    document.getElementById("btnPrint").addEventListener("click", () => { setTab("estado"); setTimeout(() => window.print(), 100); });
+    document.getElementById("searchInput").addEventListener("input", renderMovements);
+    document.getElementById("movFilter").addEventListener("change", renderMovements);
+    document.getElementById("btnPrint").addEventListener("click", () => { setTab("estado"); setTimeout(() => window.print(), 120); });
 
     renderOverview();
     renderUnits();
-    renderDocs();
+    renderMovements();
+    renderOfficialTable();
     setTab("resumen");
   </script>
 </body>
