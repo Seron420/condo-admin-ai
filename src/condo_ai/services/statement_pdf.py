@@ -1,4 +1,4 @@
-"""Generador de Estado de Cuenta PDF ejecutivo en formato MENSUAL (Bancos + Efectivo + Morosidad)."""
+"""Generador de Estado de Cuenta PDF compacto en 1 sola hoja horizontal (Bancos + Efectivo + Morosidad)."""
 
 from __future__ import annotations
 
@@ -31,21 +31,21 @@ def _fmt(val: Optional[float]) -> str:
 
 
 class ExecutiveStatementPDF(FPDF):
-    """Plantilla PDF horizontal con pie de página y numeración automática."""
+    """Plantilla PDF horizontal compacta con pie de página discreto."""
 
     def footer(self) -> None:
-        self.set_y(-11)
+        self.set_y(-8)
         self.set_draw_color(203, 213, 225)
-        self.line(12, self.get_y(), 267, self.get_y())
-        self.set_font("Helvetica", "", 7.5)
+        self.line(8, self.get_y(), 271.4, self.get_y())
+        self.set_font("Helvetica", "", 6.8)
         self.set_text_color(100, 116, 139)
         self.cell(
             180,
-            6,
+            5,
             f"MG Habita - Administracion de Condominios  |  Emitido: {datetime.now().strftime('%d/%m/%Y')}",
             align="L",
         )
-        self.cell(0, 6, f"Pagina {self.page_no()} de {{nb}}", align="R")
+        self.cell(0, 5, f"Pagina {self.page_no()} de {{nb}}", align="R")
 
 
 def generate_bahamas_format_pdf(
@@ -55,49 +55,49 @@ def generate_bahamas_format_pdf(
     output_path: Path,
     periodo_label: str = "NOVIEMBRE 2026",
 ) -> Path:
-    """Genera un PDF horizontal ejecutivo replicando las columnas exactas de MENSUAL MAYTE."""
+    """Genera un PDF horizontal ejecutivo y compacto (ajustado a 1 sola hoja Letter)."""
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     pdf = ExecutiveStatementPDF(orientation="L", unit="mm", format="Letter")
     pdf.alias_nb_pages()
-    pdf.set_auto_page_break(auto=True, margin=15)
-    pdf.set_margins(12, 12, 12)
+    pdf.set_auto_page_break(auto=True, margin=10)
+    pdf.set_margins(8, 7, 8)
     pdf.add_page()
 
-    # 1. Encabezado ejecutivo con monograma MH
-    top_y = 12
-    pdf.set_fill_color(11, 37, 69)  # Navy profundo
-    pdf.rect(12, top_y, 255, 22, style="F")
+    # Ancho útil = 279.4 - 16 = 263.4 mm
+    usable_w = 263.4
+    top_y = 7
 
-    # Cuadro monograma MH
+    # 1. Encabezado compacto (14 mm)
+    pdf.set_fill_color(11, 37, 69)
+    pdf.rect(8, top_y, usable_w, 14.5, style="F")
+
     pdf.set_fill_color(29, 95, 167)
-    pdf.rect(16, top_y + 4, 14, 14, style="F")
-    pdf.set_xy(16, top_y + 7.5)
+    pdf.rect(11, top_y + 2.5, 9.5, 9.5, style="F")
+    pdf.set_xy(11, top_y + 4.8)
     pdf.set_text_color(255, 255, 255)
-    pdf.set_font("Helvetica", "B", 11)
-    pdf.cell(14, 7, "MH", align="C")
+    pdf.set_font("Helvetica", "B", 8.5)
+    pdf.cell(9.5, 5, "MH", align="C")
 
-    # Títulos principales
-    pdf.set_xy(34, top_y + 3.5)
-    pdf.set_font("Helvetica", "B", 13)
-    pdf.cell(155, 6.5, condominio.upper(), align="L")
-    pdf.set_xy(34, top_y + 10)
-    pdf.set_font("Helvetica", "", 8.5)
+    pdf.set_xy(23, top_y + 2)
+    pdf.set_font("Helvetica", "B", 11)
+    pdf.cell(170, 5.5, condominio.upper(), align="L")
+    pdf.set_xy(23, top_y + 7.8)
+    pdf.set_font("Helvetica", "", 7.5)
     pdf.set_text_color(203, 213, 225)
-    pdf.cell(155, 5, "ESTADO DE CUENTA DE MOVIMIENTOS  |  " + subtitle[:62], align="L")
+    pdf.cell(170, 4.5, "ESTADO DE CUENTA DE MOVIMIENTOS  |  " + subtitle[:66], align="L")
 
-    # Bloque derecho: periodo
-    pdf.set_xy(195, top_y + 4)
+    pdf.set_xy(200, top_y + 2.2)
     pdf.set_text_color(147, 197, 253)
-    pdf.set_font("Helvetica", "B", 7.5)
-    pdf.cell(68, 4.5, "PERIODO DE CORTE", align="R")
-    pdf.set_xy(195, top_y + 9.5)
+    pdf.set_font("Helvetica", "B", 6.5)
+    pdf.cell(68, 3.8, "PERIODO DE CORTE", align="R")
+    pdf.set_xy(200, top_y + 6.5)
     pdf.set_text_color(255, 255, 255)
-    pdf.set_font("Helvetica", "B", 11)
-    pdf.cell(68, 6, periodo_label.upper(), align="R")
+    pdf.set_font("Helvetica", "B", 9.5)
+    pdf.cell(68, 5, periodo_label.upper(), align="R")
 
-    # 2. Tarjetas KPI ejecutivas (4 cajas horizontales)
+    # 2. 4 KPIs compactos (10.5 mm)
     summary_rows = [ln for ln in lines if ln.is_summary]
     final_row = summary_rows[-1] if summary_rows else lines[-1]
     initial_row = summary_rows[0] if len(summary_rows) >= 2 else None
@@ -106,70 +106,69 @@ def generate_bahamas_format_pdf(
     total_morosidad = sum((ln.morosidad or 0.0) for ln in lines if not ln.is_summary)
     total_disponible = final_row.saldo_banco + final_row.saldo_efectivo
 
-    kpi_y = top_y + 25.5
+    kpi_y = top_y + 16.5
     kpis = [
         ("TOTAL DISPONIBLE", f"${total_disponible:,.2f} MXN", (220, 252, 231), (21, 128, 61)),
         ("SALDO EN BANCOS", f"${final_row.saldo_banco:,.2f} MXN", (219, 234, 254), (15, 76, 129)),
         ("SALDO EN EFECTIVO", f"${final_row.saldo_efectivo:,.2f} MXN", (241, 245, 249), (30, 41, 59)),
         ("MOROSIDAD REGISTRADA", f"${total_morosidad:,.2f} MXN", (254, 226, 226), (185, 28, 28)),
     ]
-    box_w = 61.5
-    gap = 3.0
+    gap = 2.6
+    box_w = (usable_w - 3 * gap) / 4
     for idx, (label, value, bg_rgb, fg_rgb) in enumerate(kpis):
-        x = 12 + idx * (box_w + gap)
+        x = 8 + idx * (box_w + gap)
         pdf.set_fill_color(*bg_rgb)
         pdf.set_draw_color(203, 213, 225)
-        pdf.rect(x, kpi_y, box_w, 14, style="DF")
-        pdf.set_xy(x + 3, kpi_y + 2.2)
+        pdf.rect(x, kpi_y, box_w, 10.5, style="DF")
+        pdf.set_xy(x + 2.5, kpi_y + 1.2)
         pdf.set_text_color(71, 85, 105)
-        pdf.set_font("Helvetica", "B", 6.8)
-        pdf.cell(box_w - 6, 4, label, align="L")
-        pdf.set_xy(x + 3, kpi_y + 6.8)
+        pdf.set_font("Helvetica", "B", 6.2)
+        pdf.cell(box_w - 5, 3.2, label, align="L")
+        pdf.set_xy(x + 2.5, kpi_y + 4.8)
         pdf.set_text_color(*fg_rgb)
-        pdf.set_font("Helvetica", "B", 10.5)
-        pdf.cell(box_w - 6, 5.5, value, align="L")
+        pdf.set_font("Helvetica", "B", 9.2)
+        pdf.cell(box_w - 5, 4.5, value, align="L")
 
-    pdf.set_xy(12, kpi_y + 17)
+    pdf.set_xy(8, kpi_y + 12.5)
 
-    # 3. Tabla exacta MENSUAL MAYTE (ancho total = 255 mm)
-    col_w = [19, 90, 22, 20, 20, 22, 20, 20, 22]
+    # 3. Tabla compacta (suma exacta = 263.4 mm)
+    col_w = [18.4, 98.0, 21.0, 20.0, 20.0, 22.0, 21.0, 21.0, 22.0]
 
-    # Encabezados agrupados
     pdf.set_draw_color(180, 195, 212)
-    pdf.set_font("Helvetica", "B", 7.8)
+    pdf.set_font("Helvetica", "B", 7.0)
     pdf.set_fill_color(241, 245, 249)
     pdf.set_text_color(71, 85, 105)
-    pdf.cell(col_w[0] + col_w[1] + col_w[2], 5.8, f"SALDO INICIAL: ${saldo_inicial:,.2f} MXN", border=1, align="L", fill=True)
+    pdf.cell(col_w[0] + col_w[1] + col_w[2], 4.8, f"SALDO INICIAL (31 OCT): ${saldo_inicial:,.2f} MXN", border=1, align="L", fill=True)
     pdf.set_fill_color(219, 234, 254)
     pdf.set_text_color(15, 76, 129)
-    pdf.cell(col_w[3] + col_w[4] + col_w[5], 5.8, "B A N C O S", border=1, align="C", fill=True)
+    pdf.cell(col_w[3] + col_w[4] + col_w[5], 4.8, "B A N C O S", border=1, align="C", fill=True)
     pdf.set_fill_color(220, 252, 231)
     pdf.set_text_color(21, 128, 61)
-    pdf.cell(col_w[6] + col_w[7] + col_w[8], 5.8, "E F E C T I V O", border=1, align="C", fill=True, new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(col_w[6] + col_w[7] + col_w[8], 4.8, "E F E C T I V O", border=1, align="C", fill=True, new_x="LMARGIN", new_y="NEXT")
 
-    # Fila de columnas
     headers = ["FECHA", "CONCEPTO", "MOROSIDAD", "DEBE", "HABER", "SALDO", "DEPOSITOS", "PAGOS", "TOTAL"]
     pdf.set_fill_color(15, 61, 115)
     pdf.set_text_color(255, 255, 255)
-    pdf.set_font("Helvetica", "B", 7.3)
+    pdf.set_font("Helvetica", "B", 6.8)
     for w, h in zip(col_w, headers):
-        pdf.cell(w, 6.2, h, border=1, align="C", fill=True)
+        pdf.cell(w, 5.2, h, border=1, align="C", fill=True)
     pdf.ln()
 
-    # Filas de datos
+    # Altura dinámica para garantizar que quepa en 1 sola hoja si tiene hasta ~32 filas
+    row_h = 4.3 if len(lines) <= 28 else 3.8
     pdf.set_draw_color(226, 232, 240)
     for idx, line in enumerate(lines):
         if line.is_summary:
             pdf.set_fill_color(219, 234, 254)
-            pdf.set_font("Helvetica", "B", 7.3)
+            pdf.set_font("Helvetica", "B", 6.7)
         else:
             fill_rgb = (248, 250, 252) if idx % 2 == 1 else (255, 255, 255)
             pdf.set_fill_color(*fill_rgb)
-            pdf.set_font("Helvetica", "", 7.0)
+            pdf.set_font("Helvetica", "", 6.6)
 
         concepto_clean = line.concepto.encode("latin-1", "replace").decode("latin-1")
-        if len(concepto_clean) > 60:
-            concepto_clean = concepto_clean[:57] + "..."
+        if len(concepto_clean) > 68:
+            concepto_clean = concepto_clean[:65] + "..."
 
         vals = [
             line.fecha,
@@ -192,22 +191,21 @@ def generate_bahamas_format_pdf(
                 pdf.set_text_color(21, 128, 61)
             else:
                 pdf.set_text_color(15, 23, 42)
-            pdf.cell(w, 5.2, v, border=1, align=a, fill=True)
+            pdf.cell(w, row_h, v, border=1, align=a, fill=True)
         pdf.ln()
 
-    # 4. Bloque de firmas al final (si hay espacio suficiente)
-    if pdf.get_y() < 178:
-        pdf.ln(7)
-        y_sig = pdf.get_y()
-        pdf.set_draw_color(148, 163, 184)
-        pdf.line(35, y_sig + 7, 115, y_sig + 7)
-        pdf.line(160, y_sig + 7, 240, y_sig + 7)
-        pdf.set_font("Helvetica", "B", 7.5)
-        pdf.set_text_color(51, 65, 85)
-        pdf.set_xy(35, y_sig + 8.5)
-        pdf.cell(80, 4.5, "Elaboro: Administracion MG Habita", align="C")
-        pdf.set_xy(160, y_sig + 8.5)
-        pdf.cell(80, 4.5, "Reviso: Comite de Vigilancia", align="C")
+    # 4. Firmas compactas en la misma hoja
+    pdf.ln(5)
+    y_sig = pdf.get_y()
+    pdf.set_draw_color(148, 163, 184)
+    pdf.line(35, y_sig + 5, 115, y_sig + 5)
+    pdf.line(165, y_sig + 5, 245, y_sig + 5)
+    pdf.set_font("Helvetica", "B", 7.0)
+    pdf.set_text_color(51, 65, 85)
+    pdf.set_xy(35, y_sig + 6)
+    pdf.cell(80, 4, "Elaboro: Administracion MG Habita", align="C")
+    pdf.set_xy(165, y_sig + 6)
+    pdf.cell(80, 4, "Reviso: Comite de Vigilancia", align="C")
 
     pdf.output(str(output_path))
     return output_path
