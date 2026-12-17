@@ -3,178 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>MG Habita · Portal Privado</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --background: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --foreground: #0f172a;
-      --muted-foreground: #64748b;
-      --placeholder: #94a3b8;
-      --primary: #1d4ed8;
-      --primary-foreground: #ffffff;
-      --link: #2563eb;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --chart-1: #2563eb;
-      --chart-2: #0ea5e9;
-      --chart-3: #10b981;
-      --chart-4: #f59e0b;
-      --chart-5: #8b5cf6;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #0b1120;
-        --card: #111827;
-        --border: #1f2937;
-        --foreground: #f8fafc;
-        --muted-foreground: #94a3b8;
-        --placeholder: #64748b;
-        --primary: #3b82f6;
-        --primary-foreground: #ffffff;
-        --link: #60a5fa;
-        --success: #22c55e;
-        --warning: #f59e0b;
-        --error: #f87171;
-      }
-    }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
-    @media print {
-      @page { size: landscape; margin: 10mm; }
-      .no-print { display: none !important; }
-      body { background: #ffffff !important; color: #111827 !important; }
-      .print-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
-    }
-  </style>
-</head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <meta name="theme-color" content="#0b2545" />
+  <meta name="description" content="MG Habita — Portal privado de administración de condominios con Google Sign-In, estados de cuenta y control de morosidad." />
+  <title>MG Habita · Portal Privado de Condominios</title>
 
-  <!-- PANTALLA DE LOGIN -->
-  <main id="loginView" class="min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6 text-center">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-extrabold text-lg">
-        MH
-      </div>
-      <div class="space-y-1.5">
-        <h1 class="text-xl font-bold tracking-tight">MG Habita · Portal Privado</h1>
-        <p class="text-xs text-[var(--muted-foreground)]">
-          Acceso exclusivo para administradores y residentes autorizados. Tus datos financieros están protegidos en el servidor.
-        </p>
-      </div>
-      <button
-        id="btnGoogleLogin"
-        type="button"
-        class="w-full inline-flex items-center justify-center gap-3 px-4 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer"
-      >
-        <span>🔐</span>
-        <span>Iniciar sesión con Google</span>
+  <!-- Typography: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Market-grade UI Libraries: Lucide Icons + Chart.js 4 -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ================= LOGIN VIEW ================= -->
+  <main id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-mark">MH</div>
+      <h1 class="login-title">MG Habita</h1>
+      <p class="login-sub">
+        Portal privado de administración de condominios. Inicia sesión con tu cuenta autorizada de Google para consultar saldos, cuotas y estados de cuenta.
+      </p>
+
+      <button id="btnGoogleLogin" type="button" class="btn-google">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29A7.24 7.24 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span>Continuar con Google</span>
       </button>
-      <div id="loginError" class="hidden rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-[var(--error)] text-left"></div>
+
+      <div class="login-trust">
+        <i data-lucide="shield-check" style="width:15px;height:15px;color:var(--emerald)"></i>
+        <span>Acceso verificado en servidor · Firebase Security</span>
+      </div>
+
+      <div id="loginError" class="alert-error hidden"></div>
     </div>
   </main>
 
-  <!-- APP COMPLETA AUTENTICADA -->
-  <div id="appView" class="hidden max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 pb-24 sm:pb-8">
-    <header class="no-print bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <img id="userPhoto" alt="Usuario" class="w-10 h-10 rounded-full border border-[var(--border)] object-cover shrink-0" />
-          <div class="min-w-0">
-            <h1 id="condoTitle" class="text-base sm:text-lg font-bold tracking-tight truncate">CONDOMINIO BAHAMAS 205</h1>
-            <p id="userBadge" class="text-xs text-[var(--muted-foreground)] truncate"></p>
+  <!-- ================= AUTHENTICATED APP ================= -->
+  <div id="appView" class="app-shell hidden">
+
+    <!-- Sticky Frosted Header -->
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <img id="userPhoto" alt="Perfil" class="avatar" />
+          <div style="min-width:0">
+            <div id="condoTitle" class="topbar-title">CONDOMINIO BAHAMAS 205</div>
+            <div id="userBadge" class="topbar-sub">Cargando sesión...</div>
           </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="btnPrint" type="button" class="px-3 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
-            🖨️ <span class="hidden sm:inline">Estado de Cuenta</span> PDF
+        <div class="topbar-actions">
+          <button id="btnPrint" type="button" class="btn btn-primary">
+            <i data-lucide="printer" style="width:15px;height:15px"></i>
+            <span>PDF</span>
           </button>
-          <button id="btnLogout" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] text-xs font-semibold hover:bg-[var(--background)] cursor-pointer">
-            Salir
+          <button id="btnLogout" type="button" class="btn btn-ghost" title="Cerrar sesión">
+            <i data-lucide="log-out" style="width:15px;height:15px"></i>
           </button>
         </div>
       </div>
 
-      <!-- Desktop Tabs -->
-      <nav class="hidden sm:flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--border)]">
-        <button data-tab="resumen" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">📊 Resumen</button>
-        <button data-tab="cuotas" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">💳 Cuotas y Morosidad</button>
-        <button data-tab="movimientos" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">📂 Movimientos</button>
-        <button data-tab="estado" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">🧾 Estado de Cuenta</button>
-        <button id="tabAdminBtn" data-tab="usuarios" class="hidden tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">🔑 Usuarios</button>
+      <nav class="desktop-tabs" role="tablist">
+        <button data-tab="resumen" class="d-tab"><i data-lucide="layout-dashboard" style="width:15px;height:15px"></i> Resumen</button>
+        <button data-tab="cuotas" class="d-tab"><i data-lucide="home" style="width:15px;height:15px"></i> Cuotas y Morosidad</button>
+        <button data-tab="movimientos" class="d-tab"><i data-lucide="arrow-left-right" style="width:15px;height:15px"></i> Movimientos</button>
+        <button data-tab="estado" class="d-tab"><i data-lucide="file-spreadsheet" style="width:15px;height:15px"></i> Estado de Cuenta</button>
+        <button id="tabAdminBtn" data-tab="usuarios" class="d-tab hidden"><i data-lucide="shield" style="width:15px;height:15px"></i> Usuarios</button>
       </nav>
     </header>
 
-    <!-- TAB 1: RESUMEN -->
-    <section id="tab-resumen" class="space-y-4">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
-          <p class="text-xs text-[var(--muted-foreground)]">Disponible Total (30 Nov)</p>
-          <p id="kpiTotal" class="text-lg sm:text-xl font-bold mt-1 tabular-nums text-[var(--success)]">$0.00</p>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">Inicial 31 Oct: $11,087.67</p>
+    <!-- TAB 1: RESUMEN HUB -->
+    <section id="tab-resumen" class="section-stack">
+      <!-- Fintech Hero Balance Card -->
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="hero-label">Total Disponible al 30 de Noviembre 2026</span>
+          <span class="hero-pill">
+            <i data-lucide="trending-up" style="width:13px;height:13px"></i>
+            <span>+14.9% vs Oct</span>
+          </span>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
-          <p class="text-xs text-[var(--muted-foreground)]">Saldo en Bancos</p>
-          <p id="kpiBancos" class="text-lg sm:text-xl font-bold mt-1 tabular-nums text-[var(--primary)]">$0.00</p>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">+$9,350.20 / -$8,799.00</p>
-        </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
-          <p class="text-xs text-[var(--muted-foreground)]">Saldo en Efectivo</p>
-          <p id="kpiEfectivo" class="text-lg sm:text-xl font-bold mt-1 tabular-nums">$0.00</p>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">+$1,100.00 (Casa 03)</p>
-        </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
-          <p class="text-xs text-[var(--muted-foreground)]">Morosidad Registrada</p>
-          <p id="kpiMorosidad" class="text-lg sm:text-xl font-bold mt-1 tabular-nums text-[var(--error)]">$0.00</p>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">Terreno, Casa 10, 05 y 06</p>
+        <div id="kpiTotal" class="hero-amount tabular">$0.00</div>
+        <div class="hero-split">
+          <div class="hero-metric">
+            <div class="hero-metric-label"><i data-lucide="landmark" style="width:13px;height:13px"></i> Bancos</div>
+            <div id="kpiBancos" class="hero-metric-val tabular">$0.00</div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-label"><i data-lucide="banknote" style="width:13px;height:13px"></i> Efectivo</div>
+            <div id="kpiEfectivo" class="hero-metric-val tabular">$0.00</div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-label"><i data-lucide="alert-circle" style="width:13px;height:13px"></i> Morosidad</div>
+            <div id="kpiMorosidad" class="hero-metric-val warn tabular">$0.00</div>
+          </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">Desglose de egresos (Noviembre 2026)</h2>
-            <span id="totalEgresosBadge" class="text-xs font-bold tabular-nums text-[var(--error)]">$8,799.00</span>
+      <!-- Interactive Charts + Drive Hub -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Distribución de Egresos</h2>
+              <p class="card-sub">Noviembre 2026 · Total ejercido</p>
+            </div>
+            <span id="totalEgresosBadge" class="badge badge-bad tabular">$0.00</span>
           </div>
-          <div id="expenseBars" class="space-y-3"></div>
+          <div class="chart-wrap">
+            <canvas id="expensesChart"></canvas>
+          </div>
         </div>
 
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
-          <h2 class="text-sm font-bold">Accesos directos en Google Drive</h2>
-          <div id="driveLinksBox" class="space-y-2.5 text-xs"></div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Centro de Documentos</h2>
+              <p class="card-sub">Respaldo sincronizado en Google Drive</p>
+            </div>
+          </div>
+          <div id="driveLinksBox" style="display:flex;flex-direction:column;gap:10px"></div>
         </div>
       </div>
     </section>
 
     <!-- TAB 2: CUOTAS Y MOROSIDAD -->
-    <section id="tab-cuotas" class="hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
-        <h2 class="text-base font-bold">Control de Cuotas y Morosidad · Noviembre 2026</h2>
-        <p class="text-xs text-[var(--muted-foreground)]">Cuota ordinaria: $1,100.00 MXN · Incluye cuotas extraordinarias de drenaje</p>
-        <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1">
-          <button data-mor="todos" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Todas</button>
-          <button data-mor="al_corriente" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">🟢 Al corriente</button>
-          <button data-mor="con_adeudo_extra" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">🟡 Debe extra drenaje</button>
-          <button data-mor="moroso" class="mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">🔴 Sin pago / Moroso</button>
+    <section id="tab-cuotas" class="section-stack hidden">
+      <div class="card">
+        <div class="card-header" style="margin-bottom:12px">
+          <div>
+            <h2 class="card-title">Control de Cuotas por Casa</h2>
+            <p class="card-sub">Cuota ordinaria $1,100 MXN · Incluye cuotas extraordinarias de drenaje</p>
+          </div>
+        </div>
+        <div class="pill-bar">
+          <button data-mor="todos" class="pill">Todas (11)</button>
+          <button data-mor="al_corriente" class="pill">Al corriente (6)</button>
+          <button data-mor="con_adeudo_extra" class="pill">Debe extra (2)</button>
+          <button data-mor="moroso" class="pill">Morosas (3)</button>
         </div>
       </div>
-      <div id="unitList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div id="unitList" class="grid-cards"></div>
     </section>
 
     <!-- TAB 3: MOVIMIENTOS -->
-    <section id="tab-movimientos" class="hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="Buscar casa, concepto, Don Lalo, jardinero, drenaje..."
-            class="flex-1 rounded-xl bg-[var(--background)] border border-[var(--border)] px-3.5 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-          />
-          <select id="movFilter" class="rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)]">
+    <section id="tab-movimientos" class="section-stack hidden">
+      <div class="card" style="display:flex;flex-direction:column;gap:12px">
+        <div class="input-row">
+          <input id="searchInput" type="search" class="field" placeholder="Buscar casa, concepto, Don Lalo, jardinero, drenaje..." />
+          <select id="movFilter" class="field" style="max-width:240px">
             <option value="todos">Todos los movimientos</option>
             <option value="banco_in">Ingresos Banco (DEBE)</option>
             <option value="banco_out">Egresos Banco (HABER)</option>
@@ -182,37 +168,37 @@
             <option value="morosidad">Con Morosidad</option>
           </select>
         </div>
-        <div id="movCount" class="text-xs text-[var(--muted-foreground)]"></div>
+        <div id="movCount" class="card-sub"></div>
       </div>
-      <div id="movList" class="space-y-2.5"></div>
+      <div id="movList" style="display:flex;flex-direction:column;gap:10px"></div>
     </section>
 
     <!-- TAB 4: ESTADO DE CUENTA FORMATO OFICIAL -->
-    <section id="tab-estado" class="hidden space-y-4">
-      <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4 shadow-sm">
-        <div class="text-center border-b border-[var(--border)] pb-3 space-y-1">
-          <h2 id="stmtHeader" class="text-base sm:text-lg font-extrabold tracking-wide">CONDOMINIO BAHAMAS 205</h2>
-          <p class="text-xs sm:text-sm font-bold text-[var(--primary)]">ESTADO DE CUENTA DE MOVIMIENTOS</p>
-          <p id="stmtSub" class="text-xs text-[var(--muted-foreground)]"></p>
+    <section id="tab-estado" class="section-stack hidden">
+      <div class="card">
+        <div style="text-align:center;margin-bottom:16px">
+          <h2 id="stmtHeader" class="font-display" style="font-size:18px;font-weight:800">CONDOMINIO BAHAMAS 205</h2>
+          <p style="font-size:12.5px;font-weight:700;color:var(--brand);margin:4px 0 2px">ESTADO DE CUENTA DE MOVIMIENTOS</p>
+          <p id="stmtSub" class="card-sub"></p>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse min-w-[780px]">
+        <div class="table-wrap">
+          <table class="stmt">
             <thead>
-              <tr>
-                <th colspan="3" class="border border-[var(--border)] bg-[var(--background)] py-1.5 px-2"></th>
-                <th colspan="3" class="border border-[var(--border)] bg-blue-500/15 text-[var(--primary)] py-1.5 px-2 text-center font-bold tracking-widest">B A N C O S</th>
-                <th colspan="3" class="border border-[var(--border)] bg-green-500/15 text-[var(--success)] py-1.5 px-2 text-center font-bold tracking-widest">E F E C T I V O</th>
+              <tr class="group-row">
+                <th colspan="3" style="background:var(--surface-subtle)"></th>
+                <th colspan="3" style="background:var(--brand-soft);color:var(--brand);text-align:center">B A N C O S</th>
+                <th colspan="3" style="background:var(--emerald-soft);color:var(--emerald);text-align:center">E F E C T I V O</th>
               </tr>
-              <tr class="bg-[var(--primary)] text-[var(--primary-foreground)]">
-                <th class="border border-[var(--border)] py-2 px-2 text-center">FECHA</th>
-                <th class="border border-[var(--border)] py-2 px-2 text-left">C O N C E P T O</th>
-                <th class="border border-[var(--border)] py-2 px-2 text-right">MOROSIDAD</th>
-                <th class="border border-[var(--border)] py-2 px-2 text-right">DEBE</th>
-                <th class="border border-[var(--border)] py-2 px-2 text-right">HABER</th>
-                <th class="border border-[var(--border)] py-2 px-2 text-right">SALDO</th>
-                <th class="border border-[var(--border)] py-2 px-2 text-right">DEPOSITOS</th>
-                <th class="border border-[var(--border)] py-2 px-2 text-right">PAGOS</th>
-                <th class="border border-[var(--border)] py-2 px-2 text-right">TOTAL</th>
+              <tr class="col-row">
+                <th style="text-align:center">FECHA</th>
+                <th style="text-align:left">C O N C E P T O</th>
+                <th style="text-align:right">MOROSIDAD</th>
+                <th style="text-align:right">DEBE</th>
+                <th style="text-align:right">HABER</th>
+                <th style="text-align:right">SALDO</th>
+                <th style="text-align:right">DEPOSITOS</th>
+                <th style="text-align:right">PAGOS</th>
+                <th style="text-align:right">TOTAL</th>
               </tr>
             </thead>
             <tbody id="officialBody"></tbody>
@@ -221,35 +207,35 @@
       </div>
     </section>
 
-    <!-- TAB 5: USUARIOS AUTORIZADOS (Solo Admin) -->
-    <section id="tab-usuarios" class="hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+    <!-- TAB 5: USUARIOS AUTORIZADOS (ADMIN) -->
+    <section id="tab-usuarios" class="section-stack hidden">
+      <div class="card" style="display:flex;flex-direction:column;gap:16px">
         <div>
-          <h2 class="text-base font-bold">Usuarios autorizados con Google</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Solo los correos en esta lista pueden ver los datos financieros en el servidor.</p>
+          <h2 class="card-title">Usuarios autorizados con Google</h2>
+          <p class="card-sub">Solo los correos registrados aquí pueden acceder a los datos financieros del servidor.</p>
         </div>
-        <form id="addUserForm" class="flex flex-col sm:flex-row gap-2.5">
-          <input id="newUserEmail" type="email" required placeholder="correo.vecino@gmail.com" class="flex-1 rounded-xl bg-[var(--background)] border border-[var(--border)] px-3.5 py-2 text-sm" />
-          <select id="newUserRole" class="rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-sm">
+        <form id="addUserForm" class="input-row">
+          <input id="newUserEmail" type="email" required class="field" placeholder="correo.residente@gmail.com" />
+          <select id="newUserRole" class="field" style="max-width:210px">
             <option value="viewer">Residente (solo lectura)</option>
             <option value="admin">Administrador</option>
           </select>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
-            + Autorizar
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap">
+            <i data-lucide="user-plus" style="width:15px;height:15px"></i> Autorizar
           </button>
         </form>
-        <div id="usersList" class="space-y-2"></div>
+        <div id="usersList" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
     </section>
   </div>
 
-  <!-- Barra de navegación inferior en celular -->
-  <nav id="mobileNav" class="no-print hidden sm:hidden fixed bottom-0 inset-x-0 bg-[var(--card)] border-t border-[var(--border)] px-1.5 py-2 grid grid-cols-5 gap-1 z-50">
-    <button data-tab="resumen" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>📊</span><span>Inicio</span></button>
-    <button data-tab="cuotas" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>💳</span><span>Cuotas</span></button>
-    <button data-tab="movimientos" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>📂</span><span>Movs</span></button>
-    <button data-tab="estado" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>🧾</span><span>Edo.Cta</span></button>
-    <button id="mobAdminBtn" data-tab="usuarios" class="mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-medium cursor-pointer"><span>🔑</span><span>Acceso</span></button>
+  <!-- iOS-Style Floating Bottom Navigation -->
+  <nav id="mobileNav" class="bottom-nav no-print hidden">
+    <button data-tab="resumen" class="m-tab"><i data-lucide="layout-dashboard" style="width:19px;height:19px"></i><span>Inicio</span></button>
+    <button data-tab="cuotas" class="m-tab"><i data-lucide="home" style="width:19px;height:19px"></i><span>Cuotas</span></button>
+    <button data-tab="movimientos" class="m-tab"><i data-lucide="arrow-left-right" style="width:19px;height:19px"></i><span>Movs</span></button>
+    <button data-tab="estado" class="m-tab"><i data-lucide="file-spreadsheet" style="width:19px;height:19px"></i><span>Edo.Cta</span></button>
+    <button id="mobAdminBtn" data-tab="usuarios" class="m-tab"><i data-lucide="shield" style="width:19px;height:19px"></i><span>Acceso</span></button>
   </nav>
 
   <!-- Firebase Modular SDK v11 -->
@@ -277,7 +263,6 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    const CHART_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
     const fmt = (n) => (n === null || n === undefined || Math.abs(n) < 0.001)
       ? ""
       : new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(n);
@@ -285,11 +270,17 @@
 
     let STATE = { movimientos: [], unidades: [], egresos: [], drive_links: [] };
     let morFilter = "todos";
+    let expensesChartInstance = null;
 
     const loginView = document.getElementById("loginView");
     const appView = document.getElementById("appView");
     const mobileNav = document.getElementById("mobileNav");
     const loginError = document.getElementById("loginError");
+
+    function refreshIcons() {
+      if (window.lucide) window.lucide.createIcons();
+    }
+    refreshIcons();
 
     function showError(msg) {
       loginError.textContent = msg;
@@ -306,58 +297,87 @@
     });
 
     document.getElementById("btnLogout").addEventListener("click", () => signOut(auth));
-    document.getElementById("btnPrint").addEventListener("click", () => { setTab("estado"); setTimeout(() => window.print(), 120); });
+    document.getElementById("btnPrint").addEventListener("click", () => {
+      setTab("estado");
+      setTimeout(() => window.print(), 150);
+    });
 
     function setTab(tab) {
       ["resumen", "cuotas", "movimientos", "estado", "usuarios"].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
       });
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        const active = btn.dataset.tab === tab;
-        btn.className = `tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer ${
-          active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)]"
-        }`;
-      });
-      document.querySelectorAll(".mob-btn").forEach((btn) => {
-        const active = btn.dataset.tab === tab;
-        btn.className = `mob-btn flex flex-col items-center py-1 rounded-xl text-xs font-semibold cursor-pointer ${
-          active ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"
-        }`;
+      document.querySelectorAll(".d-tab, .m-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
       });
     }
     document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
 
+    function renderExpensesChart() {
+      const ctx = document.getElementById("expensesChart");
+      if (!ctx || !window.Chart) return;
+      if (expensesChartInstance) expensesChartInstance.destroy();
+
+      const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const textColor = isDark ? "#cbd5e1" : "#334155";
+      const palette = ["#0f4c81", "#2563eb", "#0ea5e9", "#10b981", "#f59e0b"];
+
+      expensesChartInstance = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: STATE.egresos.map((e) => e.label),
+          datasets: [{
+            data: STATE.egresos.map((e) => e.val),
+            backgroundColor: palette,
+            borderWidth: 2,
+            borderColor: isDark ? "#121826" : "#ffffff",
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "66%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: textColor, boxWidth: 10, padding: 12, font: { family: "Inter", size: 11.5 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (c) => ` ${c.label}: ${fmtAlways(c.raw)}`
+              }
+            }
+          }
+        }
+      });
+    }
+
     function renderUnits() {
       const list = morFilter === "todos" ? STATE.unidades : STATE.unidades.filter((u) => u.estatus === morFilter);
-      const badge = {
-        al_corriente: `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-green-500/15 text-[var(--success)]">Al corriente</span>`,
-        con_adeudo_extra: `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-[var(--warning)]">Debe extra</span>`,
-        moroso: `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-500/15 text-[var(--error)]">Moroso</span>`
+      const badgeMap = {
+        al_corriente: `<span class="badge badge-ok">Al corriente</span>`,
+        con_adeudo_extra: `<span class="badge badge-warn">Debe extra</span>`,
+        moroso: `<span class="badge badge-bad">Moroso</span>`
       };
       document.getElementById("unitList").innerHTML = list.map((u) => `
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="text-sm font-bold">${u.unidad}</span>
-              ${badge[u.estatus] || ""}
+        <div class="item-card">
+          <div style="min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="font-size:14px;font-weight:700">${u.unidad}</span>
+              ${badgeMap[u.estatus] || ""}
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1">${u.nota || ""}</p>
+            <p class="card-sub" style="margin-top:4px">${u.nota || ""}</p>
           </div>
-          <div class="text-right shrink-0">
-            <p class="text-sm font-bold tabular-nums">${fmtAlways(u.pagado)}</p>
-            <p class="text-xs ${u.adeudo > 0 ? "text-[var(--error)] font-semibold" : "text-[var(--muted-foreground)] uppercase"}">
-              ${u.adeudo > 0 ? `Debe ${fmtAlways(u.adeudo)}` : (u.medio || "")}
-            </p>
+          <div style="text-align:right;flex-shrink:0">
+            <div class="tabular" style="font-size:15px;font-weight:700">${fmtAlways(u.pagado)}</div>
+            <div style="font-size:11.5px;margin-top:2px;font-weight:600;color:${u.adeudo > 0 ? "var(--rose)" : "var(--text-muted)"}">
+              ${u.adeudo > 0 ? `Debe ${fmtAlways(u.adeudo)}` : (u.medio || "").toUpperCase()}
+            </div>
           </div>
         </div>
       `).join("");
 
-      document.querySelectorAll(".mor-btn").forEach((b) => {
-        const active = b.dataset.mor === morFilter;
-        b.className = `mor-btn px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-          active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)]"
-        }`;
-      });
+      document.querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.mor === morFilter));
     }
 
     function renderMovements() {
@@ -373,25 +393,28 @@
       });
       document.getElementById("movCount").textContent = `Mostrando ${rows.length} movimientos`;
       document.getElementById("movList").innerHTML = rows.map((r) => {
-        let amtHtml = `<span class="text-xs text-[var(--muted-foreground)]">Sin movimiento</span>`;
-        let tag = "Informativo";
-        if (r.debe) { amtHtml = `<span class="text-sm font-bold tabular-nums text-[var(--success)]">+${fmtAlways(r.debe)}</span>`; tag = "Banco · Ingreso"; }
-        else if (r.haber) { amtHtml = `<span class="text-sm font-bold tabular-nums text-[var(--error)]">-${fmtAlways(r.haber)}</span>`; tag = "Banco · Egreso"; }
-        else if (r.ef_dep) { amtHtml = `<span class="text-sm font-bold tabular-nums text-[var(--success)]">+${fmtAlways(r.ef_dep)}</span>`; tag = "Efectivo · Depósito"; }
-        else if (r.morosidad) { amtHtml = `<span class="text-sm font-bold tabular-nums text-[var(--warning)]">${fmtAlways(r.morosidad)}</span>`; tag = "Morosidad"; }
+        let amt = `<span class="card-sub">Sin movimiento</span>`;
+        let tag = `<span class="badge badge-info">Informativo</span>`;
+        if (r.debe) { amt = `<span class="tabular" style="font-size:14.5px;font-weight:700;color:var(--emerald)">+${fmtAlways(r.debe)}</span>`; tag = `<span class="badge badge-ok">Banco · Ingreso</span>`; }
+        else if (r.haber) { amt = `<span class="tabular" style="font-size:14.5px;font-weight:700;color:var(--rose)">-${fmtAlways(r.haber)}</span>`; tag = `<span class="badge badge-bad">Banco · Egreso</span>`; }
+        else if (r.ef_dep) { amt = `<span class="tabular" style="font-size:14.5px;font-weight:700;color:var(--emerald)">+${fmtAlways(r.ef_dep)}</span>`; tag = `<span class="badge badge-ok">Efectivo</span>`; }
+        else if (r.morosidad) { amt = `<span class="tabular" style="font-size:14.5px;font-weight:700;color:var(--amber)">${fmtAlways(r.morosidad)}</span>`; tag = `<span class="badge badge-warn">Morosidad</span>`; }
         return `
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
-            <div class="min-w-0">
-              <p class="text-xs text-[var(--muted-foreground)]">${r.fecha || "Nov 2026"} · <span class="font-semibold">${tag}</span></p>
-              <p class="text-sm font-semibold mt-0.5">${r.concepto}</p>
+          <div class="item-card">
+            <div style="min-width:0">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                ${tag}
+                <span class="card-sub">${r.fecha || "Nov 2026"}</span>
+              </div>
+              <div style="font-size:13.5px;font-weight:600;margin-top:5px">${r.concepto}</div>
             </div>
-            <div class="text-right shrink-0">${amtHtml}</div>
+            <div style="flex-shrink:0">${amt}</div>
           </div>
         `;
       }).join("");
     }
 
-    document.querySelectorAll(".mor-btn").forEach((b) => b.addEventListener("click", () => { morFilter = b.dataset.mor; renderUnits(); }));
+    document.querySelectorAll(".pill").forEach((b) => b.addEventListener("click", () => { morFilter = b.dataset.mor; renderUnits(); }));
     document.getElementById("searchInput").addEventListener("input", renderMovements);
     document.getElementById("movFilter").addEventListener("change", renderMovements);
 
@@ -416,47 +439,37 @@
 
       const totalEgr = STATE.egresos.reduce((s, e) => s + (e.val || 0), 0);
       document.getElementById("totalEgresosBadge").textContent = fmtAlways(totalEgr);
-      document.getElementById("expenseBars").innerHTML = STATE.egresos.map((e, i) => {
-        const pct = totalEgr > 0 ? Math.round((e.val / totalEgr) * 100) : 0;
-        return `
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="font-medium">${e.label}</span>
-              <span class="tabular-nums text-[var(--muted-foreground)]">${fmtAlways(e.val)} (${pct}%)</span>
-            </div>
-            <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
-              <div class="h-full rounded-full" style="width:${pct}%; background:${CHART_COLORS[i % CHART_COLORS.length]};"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
 
-      document.getElementById("driveLinksBox").innerHTML = STATE.drive_links.map((l) => `
-        <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 hover:border-[var(--primary)] transition">
-          <div>
-            <p class="font-semibold">${l.title}</p>
-            <p class="text-[var(--muted-foreground)]">${l.subtitle}</p>
+      const iconNames = ["file-text", "folder-open", "upload-cloud"];
+      document.getElementById("driveLinksBox").innerHTML = STATE.drive_links.map((l, idx) => `
+        <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="link-row">
+          <div class="link-icon"><i data-lucide="${iconNames[idx % iconNames.length]}" style="width:18px;height:18px"></i></div>
+          <div class="link-meta">
+            <strong>${l.title.replace(/^[^\w\sÁÉÍÓÚÑ]+\s*/u, "")}</strong>
+            <span>${l.subtitle}</span>
           </div>
-          <span class="text-[var(--link)] font-semibold shrink-0">Abrir ↗</span>
+          <i data-lucide="external-link" style="width:15px;height:15px;color:var(--text-muted);flex-shrink:0"></i>
         </a>
       `).join("");
 
       document.getElementById("officialBody").innerHTML = STATE.movimientos.map((r) => `
-        <tr class="${r.summary ? "bg-blue-500/15 font-bold" : ""}">
-          <td class="border border-[var(--border)] py-1.5 px-2 text-center whitespace-nowrap">${r.fecha || ""}</td>
-          <td class="border border-[var(--border)] py-1.5 px-2">${r.concepto || ""}</td>
-          <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums ${r.morosidad && !r.summary ? "text-[var(--error)] font-semibold" : ""}">${fmt(r.morosidad)}</td>
-          <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums text-[var(--success)]">${fmt(r.debe)}</td>
-          <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums text-[var(--error)]">${fmt(r.haber)}</td>
-          <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums font-semibold">${fmtAlways(r.saldo)}</td>
-          <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums text-[var(--success)]">${fmt(r.ef_dep)}</td>
-          <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums text-[var(--error)]">${fmt(r.ef_pag)}</td>
-          <td class="border border-[var(--border)] py-1.5 px-2 text-right tabular-nums font-semibold">${fmtAlways(r.ef_tot)}</td>
+        <tr class="${r.summary ? "summary-row" : ""}">
+          <td style="text-align:center;white-space:nowrap">${r.fecha || ""}</td>
+          <td>${r.concepto || ""}</td>
+          <td class="tabular" style="text-align:right;color:${r.morosidad && !r.summary ? "var(--rose)" : "inherit"};font-weight:${r.morosidad && !r.summary ? "600" : "inherit"}">${fmt(r.morosidad)}</td>
+          <td class="tabular" style="text-align:right;color:var(--emerald)">${fmt(r.debe)}</td>
+          <td class="tabular" style="text-align:right;color:var(--rose)">${fmt(r.haber)}</td>
+          <td class="tabular" style="text-align:right;font-weight:600">${fmtAlways(r.saldo)}</td>
+          <td class="tabular" style="text-align:right;color:var(--emerald)">${fmt(r.ef_dep)}</td>
+          <td class="tabular" style="text-align:right;color:var(--rose)">${fmt(r.ef_pag)}</td>
+          <td class="tabular" style="text-align:right;font-weight:600">${fmtAlways(r.ef_tot)}</td>
         </tr>
       `).join("");
 
+      renderExpensesChart();
       renderUnits();
       renderMovements();
+      refreshIcons();
     }
 
     async function loadAuthorizedUsers() {
@@ -466,13 +479,13 @@
       snap.forEach((d) => {
         const u = d.data();
         const row = document.createElement("div");
-        row.className = "flex items-center justify-between rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2.5 text-xs";
+        row.className = "item-card";
         row.innerHTML = `
           <div>
-            <p class="font-semibold">${d.id}</p>
-            <p class="text-[var(--muted-foreground)] uppercase">${u.role || "viewer"}</p>
+            <div style="font-size:13.5px;font-weight:600">${d.id}</div>
+            <span class="badge ${u.role === "admin" ? "badge-info" : "badge-ok"}" style="margin-top:4px">${u.role === "admin" ? "Administrador" : "Residente"}</span>
           </div>
-          <button class="text-[var(--error)] font-semibold cursor-pointer">Quitar</button>
+          <button class="btn btn-ghost" style="color:var(--rose);padding:6px 10px">Quitar</button>
         `;
         row.querySelector("button").addEventListener("click", async () => {
           await deleteDoc(doc(db, "authorized_users", d.id));
@@ -497,6 +510,7 @@
         appView.classList.add("hidden");
         mobileNav.classList.add("hidden");
         loginView.classList.remove("hidden");
+        refreshIcons();
         return;
       }
       try {
@@ -508,7 +522,7 @@
         }
         const role = authDoc.data().role || "viewer";
         document.getElementById("userPhoto").src = user.photoURL || "";
-        document.getElementById("userBadge").textContent = `${user.displayName || user.email} · Rol: ${role}`;
+        document.getElementById("userBadge").textContent = `${user.displayName || user.email} · ${role === "admin" ? "Administrador" : "Residente"}`;
         document.getElementById("tabAdminBtn").classList.toggle("hidden", role !== "admin");
         document.getElementById("mobAdminBtn").classList.toggle("hidden", role !== "admin");
 
@@ -520,6 +534,7 @@
         appView.classList.remove("hidden");
         mobileNav.classList.remove("hidden");
         setTab("resumen");
+        refreshIcons();
       } catch (err) {
         await signOut(auth);
         showError(`No se pudo validar tu acceso: ${err.message}`);
