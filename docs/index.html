@@ -72,6 +72,12 @@
         </div>
       </div>
 
+      <!-- Selector Multi-Condominio y Periodo -->
+      <div class="switcher-bar">
+        <select id="condoSelect" class="switcher-select" aria-label="Seleccionar condominio"></select>
+        <select id="periodSelect" class="switcher-select" aria-label="Seleccionar periodo"></select>
+      </div>
+
       <nav class="desktop-tabs" role="tablist">
         <button data-tab="resumen" class="d-tab"><i data-lucide="layout-dashboard" style="width:15px;height:15px"></i> Resumen</button>
         <button data-tab="cuotas" class="d-tab"><i data-lucide="home" style="width:15px;height:15px"></i> Cuotas y Morosidad</button>
@@ -173,14 +179,42 @@
       <div id="movList" style="display:flex;flex-direction:column;gap:10px"></div>
     </section>
 
-    <!-- TAB 4: ESTADO DE CUENTA FORMATO OFICIAL -->
+    <!-- TAB 4: ESTADO DE CUENTA FORMATO OFICIAL EJECUTIVO -->
     <section id="tab-estado" class="section-stack hidden">
       <div class="card">
-        <div style="text-align:center;margin-bottom:16px">
-          <h2 id="stmtHeader" class="font-display" style="font-size:18px;font-weight:800">CONDOMINIO BAHAMAS 205</h2>
-          <p style="font-size:12.5px;font-weight:700;color:var(--brand);margin:4px 0 2px">ESTADO DE CUENTA DE MOVIMIENTOS</p>
-          <p id="stmtSub" class="card-sub"></p>
+        <div class="stmt-banner">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px">MH</div>
+            <div>
+              <h2 id="stmtHeader" class="font-display" style="font-size:17px;font-weight:800;color:#fff">CONDOMINIO BAHAMAS 205</h2>
+              <p id="stmtSub" style="font-size:11.5px;color:rgba(255,255,255,0.8);margin:2px 0 0">ESTADO DE CUENTA DE MOVIMIENTOS</p>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:10px;letter-spacing:0.08em;color:#93c5fd;font-weight:700">PERIODO DE CORTE</div>
+            <div id="stmtPeriodBadge" class="font-display" style="font-size:15px;font-weight:800;color:#fff">2026-11</div>
+          </div>
         </div>
+
+        <div class="stmt-kpis">
+          <div class="stmt-kpi">
+            <div class="stmt-kpi-label">Total Disponible</div>
+            <div id="stmtKpiTotal" class="stmt-kpi-val tabular" style="color:var(--emerald)">$0.00</div>
+          </div>
+          <div class="stmt-kpi">
+            <div class="stmt-kpi-label">Saldo en Bancos</div>
+            <div id="stmtKpiBancos" class="stmt-kpi-val tabular" style="color:var(--brand)">$0.00</div>
+          </div>
+          <div class="stmt-kpi">
+            <div class="stmt-kpi-label">Saldo en Efectivo</div>
+            <div id="stmtKpiEfectivo" class="stmt-kpi-val tabular">$0.00</div>
+          </div>
+          <div class="stmt-kpi">
+            <div class="stmt-kpi-label">Morosidad</div>
+            <div id="stmtKpiMorosidad" class="stmt-kpi-val tabular" style="color:var(--rose)">$0.00</div>
+          </div>
+        </div>
+
         <div class="table-wrap">
           <table class="stmt">
             <thead>
@@ -203,6 +237,11 @@
             </thead>
             <tbody id="officialBody"></tbody>
           </table>
+        </div>
+
+        <div class="stmt-sigs">
+          <div class="stmt-sig-box">Elaboró: Administración MG Habita</div>
+          <div class="stmt-sig-box">Revisó: Comité de Vigilancia</div>
         </div>
       </div>
     </section>
@@ -418,8 +457,44 @@
     document.getElementById("searchInput").addEventListener("input", renderMovements);
     document.getElementById("movFilter").addEventListener("change", renderMovements);
 
-    async function loadCondoData() {
-      const condoSnap = await getDoc(doc(db, "condominios", "bahamas_205", "periodos", "2026-11"));
+    const condoSelect = document.getElementById("condoSelect");
+    const periodSelect = document.getElementById("periodSelect");
+    let CATALOG = [];
+
+    async function loadCondoCatalog() {
+      const snap = await getDocs(collection(db, "condominios"));
+      CATALOG = [];
+      snap.forEach((d) => {
+        const info = d.data() || {};
+        CATALOG.push({
+          id: d.id,
+          nombre: info.nombre || d.id,
+          periodos: (info.periodos && info.periodos.length) ? [...info.periodos].sort().reverse() : ["2026-11"]
+        });
+      });
+      if (!CATALOG.length) {
+        CATALOG.push({ id: "bahamas_205", nombre: "CONDOMINIO BAHAMAS 205", periodos: ["2026-11"] });
+      }
+      condoSelect.innerHTML = CATALOG.map((c) => `<option value="${c.id}">${c.nombre}</option>`).join("");
+      updatePeriodOptions();
+      await loadCondoData(condoSelect.value, periodSelect.value);
+    }
+
+    function updatePeriodOptions() {
+      const current = CATALOG.find((c) => c.id === condoSelect.value) || CATALOG[0];
+      periodSelect.innerHTML = current.periodos.map((p) => `<option value="${p}">${p}</option>`).join("");
+    }
+
+    condoSelect.addEventListener("change", async () => {
+      updatePeriodOptions();
+      await loadCondoData(condoSelect.value, periodSelect.value);
+    });
+    periodSelect.addEventListener("change", async () => {
+      await loadCondoData(condoSelect.value, periodSelect.value);
+    });
+
+    async function loadCondoData(condoId = "bahamas_205", periodo = "2026-11") {
+      const condoSnap = await getDoc(doc(db, "condominios", condoId, "periodos", periodo));
       if (!condoSnap.exists()) return;
       const data = condoSnap.data();
       STATE = {
@@ -429,13 +504,25 @@
         drive_links: data.drive_links || []
       };
 
-      document.getElementById("condoTitle").textContent = data.condominio || "CONDOMINIO BAHAMAS 205";
-      document.getElementById("stmtHeader").textContent = data.condominio || "CONDOMINIO BAHAMAS 205";
-      document.getElementById("stmtSub").textContent = data.subtitulo || "Noviembre 2026";
-      document.getElementById("kpiTotal").textContent = fmtAlways(data.resumen?.disponible_total);
-      document.getElementById("kpiBancos").textContent = fmtAlways(data.resumen?.saldo_bancos);
-      document.getElementById("kpiEfectivo").textContent = fmtAlways(data.resumen?.saldo_efectivo);
-      document.getElementById("kpiMorosidad").textContent = fmtAlways(data.resumen?.morosidad_total);
+      document.getElementById("condoTitle").textContent = data.condominio || condoId;
+      document.getElementById("stmtHeader").textContent = data.condominio || condoId;
+      document.getElementById("stmtSub").textContent = data.subtitulo || `Periodo ${periodo}`;
+      document.getElementById("stmtPeriodBadge").textContent = periodo;
+
+      const totalDisp = fmtAlways(data.resumen?.disponible_total);
+      const saldoBancos = fmtAlways(data.resumen?.saldo_bancos);
+      const saldoEf = fmtAlways(data.resumen?.saldo_efectivo);
+      const totalMor = fmtAlways(data.resumen?.morosidad_total);
+
+      document.getElementById("kpiTotal").textContent = totalDisp;
+      document.getElementById("kpiBancos").textContent = saldoBancos;
+      document.getElementById("kpiEfectivo").textContent = saldoEf;
+      document.getElementById("kpiMorosidad").textContent = totalMor;
+
+      document.getElementById("stmtKpiTotal").textContent = totalDisp;
+      document.getElementById("stmtKpiBancos").textContent = saldoBancos;
+      document.getElementById("stmtKpiEfectivo").textContent = saldoEf;
+      document.getElementById("stmtKpiMorosidad").textContent = totalMor;
 
       const totalEgr = STATE.egresos.reduce((s, e) => s + (e.val || 0), 0);
       document.getElementById("totalEgresosBadge").textContent = fmtAlways(totalEgr);
@@ -526,7 +613,7 @@
         document.getElementById("tabAdminBtn").classList.toggle("hidden", role !== "admin");
         document.getElementById("mobAdminBtn").classList.toggle("hidden", role !== "admin");
 
-        await loadCondoData();
+        await loadCondoCatalog();
         if (role === "admin") {
           await loadAuthorizedUsers();
         }
